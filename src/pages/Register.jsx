@@ -32,19 +32,36 @@ function Register() {
 
         const { name, value } = event.target;
 
-        setForm((previous) => ({
-            ...previous,
-            [name]: value
-        }));
+        setError("");
+
+        setForm((previous) => {
+
+            const updatedForm = {
+                ...previous,
+                [name]: value
+            };
+
+            // Automatically update country based on resident status
+            if (name === "residentStatus") {
+
+                if (value === "local") {
+                    updatedForm.country = "Singapore";
+                }
+
+                if (value === "tourist") {
+                    updatedForm.country = "";
+                }
+            }
+
+            if (name === "plantEnthusiast" && value === "no") {
+                updatedForm.portfolio = "";
+            }
+
+            return updatedForm;
+        });
 
         if (name === "plantEnthusiast" && value === "no") {
-
             setCredential(null);
-
-            setForm((previous) => ({
-                ...previous,
-                portfolio: ""
-            }));
         }
     }
 
@@ -69,8 +86,8 @@ function Register() {
             return;
         }
 
-        if (file.size > 5 * 1024 * 1024) {
-            setError("File size must not exceed 5 MB.");
+        if (file.size > 10 * 1024 * 1024) {
+            setError("File size must not exceed 10 MB.");
             setCredential(null);
             event.target.value = "";
             return;
@@ -85,6 +102,46 @@ function Register() {
 
         setError("");
         setSuccess("");
+
+        // Validate resident status
+        if (!["local", "tourist"].includes(form.residentStatus)) {
+
+            setError("Please select your resident status.");
+            return;
+        }
+
+        // Validate country selection
+        if (!form.country.trim()) {
+
+            setError("Please select your country.");
+            return;
+        }
+
+        // Local users must select Singapore
+        if (
+            form.residentStatus === "local" &&
+            form.country !== "Singapore"
+        ) {
+
+            setError(
+                "Local users must select Singapore as their country."
+            );
+
+            return;
+        }
+
+        // Tourist users cannot select Singapore
+        if (
+            form.residentStatus === "tourist" &&
+            form.country === "Singapore"
+        ) {
+
+            setError(
+                "Tourist users must select a country other than Singapore."
+            );
+
+            return;
+        }
 
         if (form.password !== form.confirmPassword) {
             setError("Passwords do not match.");
@@ -151,7 +208,7 @@ function Register() {
             } else {
 
                 setSuccess(
-                    "Account created successfully! Please check your email to verify your account before logging in."
+                    "Account created successfully! You can now proceed to log in."
                 );
 
                 setForm(initialForm);
@@ -261,56 +318,6 @@ function Register() {
                         />
                     </div>
 
-                    <div className="auth-field">
-                        <label htmlFor="country">
-                            Country
-                        </label>
-
-                        <select
-                            id="country"
-                            name="country"
-                            value={form.country}
-                            onChange={handleChange}
-                            required
-                        >
-                            <option value="">
-                                Select Country
-                            </option>
-
-                            {[
-                                "Singapore",
-                                "Australia",
-                                "Brunei",
-                                "Cambodia",
-                                "Canada",
-                                "China",
-                                "France",
-                                "Germany",
-                                "India",
-                                "Indonesia",
-                                "Japan",
-                                "Laos",
-                                "Malaysia",
-                                "Myanmar",
-                                "New Zealand",
-                                "Philippines",
-                                "South Korea",
-                                "Thailand",
-                                "United Kingdom",
-                                "United States",
-                                "Vietnam",
-                                "Other"
-                            ].map((country) => (
-                                <option
-                                    key={country}
-                                    value={country}
-                                >
-                                    {country}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
                     <fieldset className="auth-radio-field">
 
                         <legend>Resident Status</legend>
@@ -341,13 +348,87 @@ function Register() {
                                     }
                                     onChange={handleChange}
                                     required
-                                />
+                                />  
                                 Tourist
                             </label>
 
                         </div>
 
                     </fieldset>
+
+                    <div className="auth-field">
+
+                        <label htmlFor="country">
+                            Country
+                        </label>
+
+                        <select
+                            id="country"
+                            name="country"
+                            value={form.country}
+                            onChange={handleChange}
+                            disabled={
+                                !form.residentStatus ||
+                                form.residentStatus === "local"
+                            }
+                            required
+                        >
+
+                            <option value="">
+                                {!form.residentStatus
+                                    ? "Select Resident Status First"
+                                    : "Select Country"}
+                            </option>
+
+                            {[
+                                "Singapore",
+                                "Australia",
+                                "Brunei",
+                                "Cambodia",
+                                "Canada",
+                                "China",
+                                "France",
+                                "Germany",
+                                "India",
+                                "Indonesia",
+                                "Japan",
+                                "Laos",
+                                "Malaysia",
+                                "Myanmar",
+                                "New Zealand",
+                                "Philippines",
+                                "South Korea",
+                                "Thailand",
+                                "United Kingdom",
+                                "United States",
+                                "Vietnam",
+                                "Other"
+                            ]
+                                .filter((country) => {
+
+                                    if (form.residentStatus === "local") {
+                                        return country === "Singapore";
+                                    }
+
+                                    if (form.residentStatus === "tourist") {
+                                        return country !== "Singapore";
+                                    }
+
+                                    return false;
+                                })
+                                .map((country) => (
+                                    <option
+                                        key={country}
+                                        value={country}
+                                    >
+                                        {country}
+                                    </option>
+                                ))}
+
+                        </select>
+
+                    </div>
+
 
                     <fieldset className="auth-radio-field">
 

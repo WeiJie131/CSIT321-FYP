@@ -3,7 +3,9 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const supabase = require("./config/supabase");
+
 const authRoutes = require("./routes/authRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
@@ -13,7 +15,8 @@ const allowedOrigins = [
     process.env.FRONTEND_URL?.replace(/\/+$/, "")
 ].filter(Boolean);
 
-const isDevelopment = process.env.NODE_ENV !== "production";
+const isDevelopment =
+    process.env.NODE_ENV !== "production";
 
 app.use(cors({
     origin: (origin, callback) => {
@@ -37,7 +40,9 @@ app.use(cors({
         }
 
         // Block unrecognised origins
-        return callback(new Error("Not allowed by CORS"));
+        return callback(
+            new Error("Not allowed by CORS")
+        );
     }
 }));
 
@@ -46,9 +51,14 @@ app.use(express.json());
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
+// User Admin routes
+app.use("/api/admin", adminRoutes);
+
 // Test Supabase connection
 app.get("/", async (req, res) => {
+
     try {
+
         const { error } = await supabase
             .from("profiles")
             .select("id")
@@ -64,6 +74,7 @@ app.get("/", async (req, res) => {
         });
 
     } catch (error) {
+
         res.status(500).json({
             message: "Supabase connection failed",
             error: error.message
@@ -74,5 +85,7 @@ app.get("/", async (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {
-    console.log(`GardenLens server running on port ${PORT}`);
+    console.log(
+        `GardenLens server running on port ${PORT}`
+    );
 });

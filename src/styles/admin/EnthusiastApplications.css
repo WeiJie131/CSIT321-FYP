@@ -1,0 +1,995 @@
+
+/* 
+   Plant Enthusiast Applications Page
+    */
+
+.enthusiast-applications-page {
+    min-height: 100dvh;
+    background-color: #0d2408;
+    color: #143d2c;
+    font-family: inherit;
+}
+
+.enthusiast-applications-page *,
+.enthusiast-applications-page *::before,
+.enthusiast-applications-page *::after {
+    box-sizing: border-box;
+}
+
+.enthusiast-applications-page button,
+.enthusiast-applications-page input,
+.enthusiast-applications-page textarea {
+    font-family: inherit;
+}
+
+.enthusiast-applications-page button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.enthusiast-applications-page button:disabled {
+    cursor: not-allowed;
+}
+
+.ea-content {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 22px 16px
+        calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+
+/* 
+   Page Header
+    */
+
+.ea-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: #ffffff;
+}
+
+.ea-back-button,
+.ea-refresh-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+.ea-refresh-button:disabled {
+    opacity: 0.65;
+}
+
+.ea-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.ea-heading h1 {
+    margin: 0 0 7px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.ea-heading p {
+    margin: 0;
+    color: #b4cba8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* 
+   Applications Panel
+    */
+
+.ea-panel {
+    background-color: #f4f3e4;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+
+/* 
+   Status Tabs
+    */
+
+.ea-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.ea-tab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 10px 5px;
+    border: 1px solid #d1d9c9;
+    border-radius: 9px;
+    background-color: #e1e8d9;
+    color: #143d2c;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.ea-tab-active {
+    background-color: #143d2c;
+    color: #ffffff;
+    border-color: #143d2c;
+}
+
+
+/* 
+   Search Bar
+    */
+
+.ea-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 12px;
+    margin-bottom: 18px;
+    border: 1px solid #c7cebc;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #61705a;
+}
+
+.ea-search:focus-within {
+    border-color: #52874a;
+    box-shadow: 0 0 0 2px rgba(82, 135, 74, 0.15);
+}
+
+.ea-search > svg {
+    flex-shrink: 0;
+}
+
+.ea-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #143d2c;
+    font-size: 16px;
+}
+
+.ea-search input::placeholder {
+    color: #7b8674;
+    font-size: 13px;
+}
+
+.ea-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.ea-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #61705a;
+}
+
+
+/* 
+   Application Cards
+    */
+
+.ea-application-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ea-application-card {
+    padding: 15px;
+    border: 1px solid #d1d9c9;
+    border-radius: 13px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(13, 36, 8, 0.04);
+}
+
+.ea-applicant-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ea-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e1e8d9;
+    color: #315c27;
+}
+
+.ea-applicant-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.ea-applicant-name h3 {
+    margin: 0 0 5px;
+    color: #143d2c;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ea-applicant-name p {
+    margin: 0;
+    color: #61705a;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* 
+   Application Status Badges
+    */
+
+.ea-status-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.ea-status-pending {
+    background-color: #f5e7c5;
+    color: #8b5e19;
+}
+
+.ea-status-approved {
+    background-color: #dcebd7;
+    color: #315c27;
+}
+
+.ea-status-rejected {
+    background-color: #f2dada;
+    color: #a33434;
+}
+
+
+/* 
+   Personal Particulars
+    */
+
+.ea-particulars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.ea-particulars p {
+    margin: 0;
+    color: #61705a;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ea-particulars strong {
+    color: #3c5036;
+    font-weight: 600;
+}
+
+
+/* 
+   Portfolio
+    */
+
+.ea-portfolio {
+    padding-top: 14px;
+    margin-bottom: 16px;
+    border-top: 1px solid #e1e6dc;
+}
+
+.ea-portfolio h4,
+.ea-review-details h4 {
+    margin: 0 0 9px;
+    color: #143d2c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ea-portfolio p {
+    margin: 0;
+    color: #4b5845;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 
+   Approve and Reject Buttons
+    */
+
+.ea-review-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ea-approve-button,
+.ea-reject-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ea-approve-button {
+    background-color: #315c27;
+}
+
+.ea-reject-button {
+    background-color: #a33434;
+}
+
+.ea-approve-button:disabled,
+.ea-reject-button:disabled {
+    opacity: 0.5;
+}
+
+.ea-approve-button:not(:disabled):active {
+    background-color: #24491c;
+}
+
+.ea-reject-button:not(:disabled):active {
+    background-color: #822727;
+}
+
+
+/* 
+   Previous Review Details
+    */
+
+.ea-review-details {
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 9px;
+    background-color: #f0f3eb;
+}
+
+.ea-review-details p {
+    margin: 6px 0 0;
+    color: #4b5845;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ea-review-details strong {
+    color: #143d2c;
+}
+
+
+/* 
+   Supporting Document
+    */
+
+.ea-document-button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 64px;
+    padding: 12px;
+    border: 1px solid #d1d9c9;
+    border-radius: 9px;
+    background-color: #e9eddf;
+    color: #315c27;
+    text-align: left;
+}
+
+.ea-document-button > svg {
+    flex-shrink: 0;
+}
+
+.ea-document-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.ea-document-text strong {
+    color: #143d2c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ea-document-text small {
+    color: #61705a;
+    font-size: 11px;
+}
+
+.ea-document-button:disabled {
+    opacity: 0.6;
+}
+
+
+/* 
+   Loading and Empty States
+    */
+
+.ea-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 190px;
+    padding: 24px 10px;
+    color: #61705a;
+    text-align: center;
+}
+
+.ea-empty-state h3 {
+    margin: 0;
+    color: #143d2c;
+    font-size: 16px;
+}
+
+.ea-empty-state p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ea-retry-button {
+    min-height: 44px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #315c27;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* 
+   Success and Error Messages
+    */
+
+.ea-success-message,
+.ea-error-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ea-success-message {
+    border: 1px solid #a7c49e;
+    background-color: #dcebd7;
+    color: #315c27;
+}
+
+.ea-error-message {
+    border: 1px solid #e0b4b4;
+    background-color: #f8e5e5;
+    color: #a33434;
+}
+
+.ea-success-message > svg,
+.ea-error-message > svg {
+    flex-shrink: 0;
+}
+
+.ea-success-message span,
+.ea-error-message span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ea-success-message button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: #315c27;
+}
+
+
+/* 
+   Pagination
+    */
+
+.ea-pagination {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.ea-pagination > p {
+    margin: 0 0 12px;
+    color: #61705a;
+    font-size: 12px;
+}
+
+.ea-pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.ea-pagination-controls span {
+    color: #143d2c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ea-pagination-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #c7cebc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #315c27;
+}
+
+.ea-pagination-controls button:disabled {
+    opacity: 0.4;
+}
+
+
+/* 
+   Confirmation Modal
+    */
+
+.ea-modal {
+    position: fixed;
+    width: calc(100% - 32px);
+    max-width: 400px;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 24px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: none;
+    border-radius: 18px;
+    background-color: #f4f3e4;
+    color: #143d2c;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.ea-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.enthusiast-applications-page:has(.ea-modal[open]) {
+    overflow: hidden;
+}
+
+.ea-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+}
+
+.ea-modal-icon-approve {
+    background-color: #dcebd7;
+    color: #315c27;
+}
+
+.ea-modal-icon-reject {
+    background-color: #f2dada;
+    color: #a33434;
+}
+
+.ea-modal h2 {
+    margin: 0 0 13px;
+    color: #143d2c;
+    font-size: 21px;
+    text-align: center;
+}
+
+.ea-modal-description {
+    margin: 0 0 12px;
+    color: #4b5845;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.ea-modal-explanation {
+    margin: 0 0 20px;
+    color: #61705a;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* 
+   Review Reason
+    */
+
+.ea-reason-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.ea-reason-field label {
+    color: #143d2c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ea-reason-field textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    resize: vertical;
+    border: 1px solid #c7cebc;
+    border-radius: 9px;
+    outline: none;
+    background-color: #ffffff;
+    color: #143d2c;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.ea-reason-field textarea::placeholder {
+    color: #7b8674;
+    font-size: 13px;
+}
+
+.ea-reason-field textarea:focus {
+    border-color: #52874a;
+    box-shadow: 0 0 0 2px rgba(82, 135, 74, 0.15);
+}
+
+.ea-reason-field small {
+    color: #61705a;
+    font-size: 11px;
+    text-align: right;
+}
+
+
+/* 
+   Modal Confirmation Buttons
+    */
+
+.ea-modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ea-cancel-button {
+    min-height: 46px;
+    padding: 12px 8px;
+    border: 1px solid #b4cba8;
+    border-radius: 9px;
+    background-color: transparent;
+    color: #143d2c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ea-cancel-button:disabled {
+    opacity: 0.5;
+}
+
+
+/* 
+   Loading Animation
+    */
+
+.ea-spinning {
+    animation: ea-spin 1s linear infinite;
+}
+
+@keyframes ea-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* 
+   Accessibility
+    */
+
+.enthusiast-applications-page button:focus-visible {
+    outline: 3px solid #819557;
+    outline-offset: 3px;
+}
+
+
+/* 
+   Smaller Mobile Screens
+    */
+
+@media (max-width: 360px) {
+
+    .ea-content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .ea-header {
+        gap: 6px;
+    }
+
+    .ea-heading h1 {
+        font-size: 19px;
+    }
+
+    .ea-panel {
+        padding: 12px;
+    }
+
+    .ea-application-card {
+        padding: 12px;
+    }
+
+    .ea-tab {
+        font-size: 11px;
+    }
+
+    .ea-applicant-header {
+        gap: 7px;
+    }
+
+    .ea-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ea-status-badge {
+        padding: 5px 6px;
+        font-size: 9px;
+    }
+
+    .ea-modal {
+        padding: 20px 16px;
+    }
+}
+
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ea-spinning {
+        animation: none;
+    }
+
+    .ea-tab {
+        transition: none;
+    }
+}
+
+/* 
+   Rejected Account Deletion Status
+    */
+
+.ea-account-deletion {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+
+/* Successful account deletion */
+
+.ea-deletion-success {
+    background-color: #dcebd7;
+    border: 1px solid #b9d2b1;
+    border-radius: 10px;
+    padding: 12px;
+    color: #315c27;
+}
+
+
+/* Pending account deletion */
+
+.ea-deletion-pending {
+    background-color: #f5e7c5;
+    border: 1px solid #dfca94;
+    border-radius: 10px;
+    padding: 12px;
+    color: #8b5e19;
+}
+
+
+/* Deletion status heading */
+
+.ea-deletion-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ea-deletion-heading svg {
+    flex-shrink: 0;
+}
+
+
+/* Deletion status description */
+
+.ea-deletion-success p,
+.ea-deletion-pending p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Retry account deletion button */
+
+.ea-retry-deletion-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: 12px;
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #8b5e19;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ea-retry-deletion-button:hover:not(:disabled) {
+    background-color: #704a12;
+}
+
+.ea-retry-deletion-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ea-retry-deletion-button:focus-visible {
+    outline: 2px solid #819557;
+    outline-offset: 3px;
+}
+
+
+/* Account deletion error */
+
+.ea-deletion-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    background-color: #f2dada;
+    color: #a33434;
+
+    border: 1px solid #ddb4b4;
+    border-radius: 10px;
+
+    padding: 12px;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ea-deletion-error svg {
+    flex-shrink: 0;
+}
+
+
+/* Loading animation */
+
+.ea-deletion-spinner {
+    animation: ea-deletion-spin 1s linear infinite;
+}
+
+@keyframes ea-deletion-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ea-deletion-spinner {
+        animation: none;
+    }
+
+}
