@@ -1,10 +1,12 @@
-
 const express = require("express");
 const multer = require("multer");
 const crypto = require("crypto");
-const { createClient } = require("@supabase/supabase-js");
 
 const supabase = require("../config/supabase");
+
+const {
+    logAccountCreated
+} = require("../services/activityLogService");
 
 const router = express.Router();
 
@@ -18,7 +20,7 @@ const upload = multer({
     storage: multer.memoryStorage(),
 
     limits: {
-        fileSize: 5 * 1024 * 1024,
+        fileSize: 10 * 1024 * 1024,
         files: 1
     },
 
@@ -79,6 +81,29 @@ router.post(
                 });
             }
 
+            // Validate country based on resident status
+            const normalizedCountry = country.trim().toLowerCase();
+
+            // Local users must select Singapore
+            if (
+                residentStatus === "local" &&
+                normalizedCountry !== "singapore"
+            ) {
+                return res.status(400).json({
+                    message: "Local users must select Singapore as their country."
+                });
+            }
+
+            // Tourist users cannot select Singapore
+            if (
+                residentStatus === "tourist" &&
+                normalizedCountry === "singapore"
+            ) {
+                return res.status(400).json({
+                    message: "Tourist users must select a country other than Singapore."
+                });
+            }
+
             if (!["yes", "no"].includes(plantEnthusiast)) {
                 return res.status(400).json({
                     message: "Please select your plant enthusiast status."
@@ -107,18 +132,6 @@ router.post(
 
                 if (uploadError) throw uploadError;
             }
-
-            // Use a separate public Auth client for signup
-            const authClient = createClient(
-                process.env.SUPABASE_URL,
-                process.env.SUPABASE_ANON_KEY,
-                {
-                    auth: {
-                        persistSession: false,
-                        autoRefreshToken: false
-                    }
-                }
-            );
 
             // Register account with Supabase Auth
             const { data, error } = await supabase.auth.admin.createUser({
@@ -167,6 +180,16 @@ router.post(
                 }
             }
 
+            await logAccountCreated({
+
+                userId: data.user.id,
+
+                fullName: fullName.trim(),
+
+                email: data.user.email || email.trim()
+
+            });
+
             return res.status(201).json({
                 message: isEnthusiast
                     ? "Your application has been submitted successfully and is pending User Admin approval."
@@ -198,9 +221,23 @@ router.post(
 
 // Handle file upload errors
 router.use((error, req, res, next) => {
+
     if (error instanceof multer.MulterError) {
+
+        if (error.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).json({
+                message: "File size must not exceed 10 MB."
+            });
+        }
+
+        if (error.code === "LIMIT_FILE_COUNT") {
+            return res.status(400).json({
+                message: "Only one credential file is allowed."
+            });
+        }
+
         return res.status(400).json({
-            message: "Invalid upload. Maximum file size is 5 MB."
+            message: "Invalid file upload."
         });
     }
 

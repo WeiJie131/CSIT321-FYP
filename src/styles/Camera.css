@@ -413,20 +413,28 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 .crop-adjust-button {
-  width: 90%;
-  margin: 10px auto;
+  width: calc(100% - 24px);
+  margin: 8px 12px;
   padding: 12px;
+  box-sizing: border-box;
   background-color: transparent;
-  border: 2px solid #315c36;
-  color: #315c36;
+  border: 2px solid #b4cba8;
+  color: white;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   display: block;
+  flex-shrink: 0;
 }
 
 .crop-adjust-button:hover {
-  background-color: #e8f0e5;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.crop-adjust-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

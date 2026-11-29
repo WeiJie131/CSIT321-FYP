@@ -1,0 +1,1399 @@
+/* 
+   GardenLens - Manage User Accounts
+    */
+
+.mua-page {
+    --mua-background: #0d2408;
+    --mua-cream: #f4f3e4;
+    --mua-green: #143d2c;
+    --mua-muted: #667361;
+    --mua-border: #d7ddcf;
+    --mua-danger: #b42318;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    background: var(--mua-background);
+    color: var(--mua-green);
+}
+
+.mua-page,
+.mua-page * {
+    box-sizing: border-box;
+}
+
+.mua-page button,
+.mua-page input,
+.mua-page select,
+.mua-page textarea {
+    font: inherit;
+}
+
+.mua-page button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mua-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.mua-page button:focus-visible,
+.mua-page input:focus-visible,
+.mua-page select:focus-visible,
+.mua-page textarea:focus-visible {
+    outline: 2px solid #819557;
+    outline-offset: 3px;
+}
+
+
+/* 
+   Main page content
+    */
+
+.mua-content {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+
+    padding: 24px 16px;
+    padding-top: calc(24px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+
+/* 
+   Page header
+    */
+
+.mua-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: var(--mua-cream);
+}
+
+.mua-back-button,
+.mua-refresh-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: 1px solid rgba(244, 243, 228, 0.25);
+    border-radius: 12px;
+
+    background: rgba(244, 243, 228, 0.08);
+    color: var(--mua-cream);
+}
+
+.mua-back-button:active,
+.mua-refresh-button:active {
+    background: rgba(244, 243, 228, 0.18);
+}
+
+.mua-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.mua-header-text h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--mua-cream);
+}
+
+.mua-header-text p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #bdcbb5;
+}
+
+
+/* 
+   Success message
+    */
+
+.mua-success-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 18px;
+    padding: 14px;
+
+    background: #e1efdc;
+    border: 1px solid #b9d4ae;
+    border-radius: 12px;
+    color: #285c2c;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mua-success-message>svg {
+    flex-shrink: 0;
+}
+
+.mua-success-message span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.mua-success-message button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #285c2c;
+}
+
+
+/* 
+   Main user accounts panel
+    */
+
+.mua-panel {
+    width: 100%;
+    padding: 18px 14px;
+
+    background: var(--mua-cream);
+    border-radius: 20px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.mua-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 18px;
+    color: var(--mua-green);
+}
+
+.mua-panel-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* 
+   Search and filter controls
+    */
+
+.mua-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+
+    margin-bottom: 16px;
+}
+
+.mua-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 0 11px;
+
+    background: #ffffff;
+    border: 1px solid var(--mua-border);
+    border-radius: 10px;
+}
+
+.mua-search-box>svg {
+    flex-shrink: 0;
+    color: var(--mua-muted);
+}
+
+.mua-search-box:focus-within {
+    border-color: #819557;
+    box-shadow: 0 0 0 2px rgba(129, 149, 87, 0.15);
+}
+
+.mua-search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 16px;
+    color: var(--mua-green);
+}
+
+.mua-search-box input:focus-visible {
+    outline: none;
+}
+
+.mua-search-box input::placeholder {
+    color: #788473;
+    font-size: 12px;
+}
+
+.mua-search-box input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.mua-search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    padding: 5px;
+
+    border: none;
+    background: transparent;
+    color: var(--mua-muted);
+}
+
+.mua-filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 46px;
+    padding: 10px 12px;
+
+    border: 1px solid #bdc9b4;
+    border-radius: 10px;
+
+    background: #e7eadc;
+    color: var(--mua-green);
+
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mua-filter-button.mua-filter-active {
+    background: var(--mua-green);
+    border-color: var(--mua-green);
+    color: #ffffff;
+}
+
+
+/* 
+   Expanded filter panel
+    */
+
+.mua-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-bottom: 16px;
+    padding: 14px;
+
+    background: #e8ecdf;
+    border: 1px solid #d0d8c7;
+    border-radius: 12px;
+}
+
+.mua-filter-panel label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mua-filter-panel select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #c5cfbd;
+    border-radius: 8px;
+
+    color: var(--mua-green);
+    font-size: 16px;
+}
+
+.mua-clear-filters {
+    align-self: flex-end;
+
+    min-height: 36px;
+    padding: 8px 4px;
+
+    border: none;
+    background: transparent;
+    color: var(--mua-green);
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+
+/* 
+   Account category tabs
+    */
+
+.mua-category-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 3px 3px 12px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #819557 #e0e5d6;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.mua-category-tabs::-webkit-scrollbar {
+    height: 5px;
+}
+
+.mua-category-tabs::-webkit-scrollbar-track {
+    background: #e0e5d6;
+    border-radius: 10px;
+}
+
+.mua-category-tabs::-webkit-scrollbar-thumb {
+    background: #819557;
+    border-radius: 10px;
+}
+
+.mua-category-tabs::-webkit-scrollbar-thumb:hover {
+    background: #62783f;
+}
+
+.mua-category-tab {
+    flex-shrink: 0;
+
+    min-height: 40px;
+    padding: 10px 14px;
+
+    background: #e3e7d9;
+    border: 1px solid transparent;
+    border-radius: 24px;
+
+    color: #3e5738;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.mua-category-tab.mua-tab-active {
+    background: var(--mua-green);
+    border-color: var(--mua-green);
+    color: #ffffff;
+}
+
+
+/* 
+   Result count
+    */
+
+.mua-result-count {
+    margin: 0 2px 12px;
+
+    color: var(--mua-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* 
+   User account list
+    */
+
+.mua-user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mua-user-card {
+    position: relative;
+
+    padding: 14px;
+
+    background: #ffffff;
+    border: 1px solid #dbe1d4;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 5px rgba(20, 61, 44, 0.04);
+}
+
+.mua-user-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.mua-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background: #e5ecdf;
+    border-radius: 50%;
+    color: #42633a;
+}
+
+.mua-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mua-user-info h3 {
+    margin: 0 0 4px;
+
+    color: var(--mua-green);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.mua-user-info p {
+    margin: 0;
+
+    color: var(--mua-muted);
+    font-size: 12px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 
+   Three-dot action menu
+    */
+
+.mua-action-menu {
+    position: relative;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.mua-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--mua-green);
+}
+
+.mua-menu-button:hover,
+.mua-menu-button[aria-expanded="true"] {
+    background: #e8ecdf;
+}
+
+.mua-user-card:has(.mua-menu-button[aria-expanded="true"]) {
+    z-index: 10;
+}
+
+.mua-menu-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 20;
+
+    width: 190px;
+    padding: 5px;
+
+    background: #ffffff;
+    border: 1px solid #d8dfd1;
+    border-radius: 10px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.mua-menu-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 11px 10px;
+
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+
+    color: var(--mua-green);
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mua-menu-dropdown button svg {
+    flex-shrink: 0;
+}
+
+.mua-menu-dropdown button:hover,
+.mua-menu-dropdown button:active {
+    background: #eef1e8;
+}
+
+.mua-menu-dropdown .mua-menu-danger {
+    color: var(--mua-danger);
+}
+
+.mua-menu-dropdown .mua-menu-danger:hover {
+    background: #fce8e6;
+}
+
+
+/* 
+   Account category and status
+    */
+
+.mua-user-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 14px;
+}
+
+.mua-user-category {
+    color: #53644d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mua-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    background: #e9ece7;
+    color: #52604e;
+}
+
+.mua-status-active {
+    background: #dcefd7;
+    color: #28602b;
+}
+
+.mua-status-suspended {
+    background: #f8dedd;
+    color: #a12626;
+}
+
+.mua-status-pending {
+    background: #fff0ce;
+    color: #946014;
+}
+
+.mua-status-rejected {
+    background: #f3d9d9;
+    color: #9a3030;
+}
+
+.mua-status-deleting {
+    background: #fce5c5;
+    color: #945313;
+}
+
+
+/* 
+   User card footer
+    */
+
+.mua-user-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 12px;
+    padding-top: 11px;
+
+    border-top: 1px solid #e9ece4;
+
+    color: var(--mua-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.mua-protected-label {
+    color: #536b46;
+    font-weight: 600;
+}
+
+
+/* 
+   Pagination
+    */
+
+.mua-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--mua-border);
+}
+
+.mua-pagination button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    background: #ffffff;
+    border: 1px solid #cbd4c3;
+    border-radius: 10px;
+
+    color: var(--mua-green);
+}
+
+.mua-pagination button:not(:disabled):active {
+    background: #dfe7d7;
+}
+
+.mua-pagination button:disabled {
+    background: #e7eade;
+    opacity: 0.5;
+}
+
+.mua-pagination span {
+    color: var(--mua-green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* 
+   Loading, empty and error states
+    */
+
+.mua-loading-state,
+.mua-empty-state,
+.mua-error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 200px;
+    padding: 30px 12px;
+
+    text-align: center;
+}
+
+.mua-loading-state,
+.mua-empty-state {
+    color: var(--mua-muted);
+}
+
+.mua-empty-state h3 {
+    margin: 0;
+
+    color: var(--mua-green);
+    font-size: 16px;
+}
+
+.mua-loading-state p,
+.mua-empty-state p,
+.mua-error-state p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mua-error-state {
+    color: var(--mua-danger);
+}
+
+.mua-empty-state button,
+.mua-error-state button,
+.mua-error-message button {
+    min-height: 40px;
+    padding: 10px 18px;
+
+    background: var(--mua-green);
+    border: none;
+    border-radius: 8px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mua-spinner {
+    animation: mua-spin 0.9s linear infinite;
+}
+
+@keyframes mua-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* 
+   Incomplete account deletions panel
+    */
+
+.mua-deletion-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-bottom: 20px;
+    padding: 16px;
+
+    background: #fff1d5;
+    border: 1px solid #e4c98e;
+    border-radius: 16px;
+}
+
+.mua-deletion-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: #8b591b;
+}
+
+.mua-deletion-heading>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.mua-deletion-heading h2 {
+    margin: 0 0 5px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mua-deletion-heading p {
+    margin: 0;
+
+    color: #886a3c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mua-deletion-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: #ffffff;
+    border: 1px solid #ead9b8;
+    border-radius: 10px;
+}
+
+.mua-deletion-info {
+    min-width: 0;
+}
+
+.mua-deletion-info h3 {
+    margin: 0 0 4px;
+
+    color: var(--mua-green);
+    font-size: 14px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.mua-deletion-info p {
+    margin: 0 0 8px;
+
+    color: var(--mua-muted);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.mua-deletion-info span {
+    color: #946014;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mua-retry-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    background: #fff4df;
+    border: 1px solid #d5b779;
+    border-radius: 8px;
+
+    color: #875716;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mua-retry-button:active {
+    background: #f5e2ba;
+}
+
+.mua-error-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: #fce8e6;
+    border: 1px solid #e7bdb9;
+    border-radius: 8px;
+
+    color: var(--mua-danger);
+}
+
+.mua-error-message p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* 
+   Confirmation dialog
+    */
+
+.mua-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 420px;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: var(--mua-cream);
+    border: none;
+    border-radius: 20px;
+
+    color: var(--mua-green);
+
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.35);
+}
+
+.mua-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+body:has(.mua-dialog[open]) {
+    overflow: hidden;
+}
+
+.mua-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding: 24px 20px;
+}
+
+.mua-dialog-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    text-align: center;
+}
+
+.mua-dialog-header h2 {
+    margin: 0;
+
+    color: var(--mua-green);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.mua-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+}
+
+.mua-dialog-icon-warning {
+    background: #f5dfd5;
+    color: #ad3926;
+}
+
+.mua-dialog-icon-success {
+    background: #dcefd7;
+    color: #326b36;
+}
+
+
+/* 
+   Selected account in dialog
+    */
+
+.mua-dialog-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: #e5e9dc;
+    border-radius: 10px;
+}
+
+.mua-dialog-user>svg {
+    flex-shrink: 0;
+    color: #4c6842;
+}
+
+.mua-dialog-user>div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mua-dialog-user strong {
+    display: block;
+
+    color: var(--mua-green);
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.mua-dialog-user p {
+    margin: 4px 0 0;
+
+    color: var(--mua-muted);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.mua-dialog-description {
+    margin: 0;
+
+    color: #4e5c49;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* 
+   Suspension reason field
+    */
+
+.mua-reason-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mua-reason-field label {
+    color: var(--mua-green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mua-reason-field textarea {
+    width: 100%;
+    min-height: 100px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    background: #ffffff;
+    border: 1px solid #c7d0be;
+    border-radius: 10px;
+
+    color: var(--mua-green);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.mua-reason-field textarea::placeholder {
+    color: #83907d;
+    font-size: 13px;
+}
+
+.mua-character-count {
+    align-self: flex-end;
+
+    color: var(--mua-muted);
+    font-size: 11px;
+}
+
+
+/* 
+   Permanent deletion warning
+    */
+
+.mua-delete-warning {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 14px;
+
+    background: #fce8e5;
+    border: 1px solid #eac2ba;
+    border-radius: 10px;
+}
+
+.mua-delete-warning>p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+
+    color: var(--mua-danger);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mua-delete-warning>p svg {
+    flex-shrink: 0;
+}
+
+.mua-confirm-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    cursor: pointer;
+
+    color: #773a32;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mua-confirm-checkbox input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    margin: 2px 0 0;
+
+    accent-color: var(--mua-danger);
+    cursor: pointer;
+}
+
+
+/* 
+   Dialog error message
+    */
+
+.mua-dialog-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    padding: 12px;
+
+    background: #fce8e6;
+    border: 1px solid #e8bcb7;
+    border-radius: 8px;
+
+    color: var(--mua-danger);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mua-dialog-error svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.mua-dialog-error span {
+    overflow-wrap: anywhere;
+}
+
+
+/* 
+   Confirmation dialog buttons
+    */
+
+.mua-dialog-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 10px;
+}
+
+.mua-cancel-button,
+.mua-confirm-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 46px;
+    padding: 12px 10px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.mua-cancel-button {
+    background: transparent;
+    border: 1px solid #bac7b1;
+    color: var(--mua-green);
+}
+
+.mua-cancel-button:active {
+    background: #e2e7d9;
+}
+
+.mua-confirm-button {
+    border: 1px solid transparent;
+    color: #ffffff;
+}
+
+.mua-confirm-danger {
+    background: var(--mua-danger);
+}
+
+.mua-confirm-danger:not(:disabled):active {
+    background: #921c14;
+}
+
+.mua-confirm-success {
+    background: #326b36;
+}
+
+.mua-confirm-success:not(:disabled):active {
+    background: #26542a;
+}
+
+.mua-confirm-button:disabled {
+    opacity: 0.45;
+}
+
+
+/* 
+   Smaller mobile screens
+    */
+
+@media (max-width: 380px) {
+
+    .mua-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .mua-header {
+        gap: 9px;
+    }
+
+    .mua-header-text h1 {
+        font-size: 19px;
+    }
+
+    .mua-header-text p {
+        font-size: 11px;
+    }
+
+    .mua-back-button,
+    .mua-refresh-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .mua-panel {
+        padding: 16px 11px;
+    }
+
+    .mua-search-row {
+        gap: 6px;
+    }
+
+    .mua-filter-button {
+        padding: 10px 9px;
+        font-size: 12px;
+    }
+
+    .mua-search-box {
+        padding: 0 8px;
+    }
+
+    .mua-user-card {
+        padding: 12px;
+    }
+
+    .mua-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .mua-user-top {
+        gap: 9px;
+    }
+
+    .mua-dialog-content {
+        padding: 20px 16px;
+    }
+
+    .mua-dialog-buttons {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* 
+   Larger mobile screens
+    */
+
+@media (min-width: 480px) {
+
+    .mua-content {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .mua-panel {
+        padding: 22px;
+    }
+
+    .mua-user-card {
+        padding: 16px;
+    }
+
+    .mua-deletion-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .mua-deletion-info {
+        flex: 1;
+    }
+
+    .mua-retry-button {
+        width: auto;
+        flex-shrink: 0;
+    }
+
+}
+
+
+/* 
+   Reduced motion accessibility
+    */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mua-page *,
+    .mua-page *::before,
+    .mua-page *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .mua-spinner {
+        animation: none;
+    }
+
+}
