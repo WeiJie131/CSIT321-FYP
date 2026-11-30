@@ -7,14 +7,14 @@
     "dev": "concurrently --kill-others --names FRONTEND,BACKEND,ML --prefix-colors cyan,yellow,green \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:ml\"",
     "dev:frontend": "vite",
     "dev:backend": "npm --prefix backend run dev",
-    "dev:ml": "cd ml-service && .\\.venv\\Scripts\\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload",
+    "dev:ml": "node scripts/dev-ml.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
-    "lucide-react": "^1.81.0",
+    "lucide-react": "^1.84.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-easy-crop": "^6.2.5",
@@ -31,5 +31,8 @@
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
     "vite": "^8.3.6"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
   }
 }
