@@ -1,4 +1,3 @@
-
 import {
     BrowserRouter,
     Routes,
@@ -17,6 +16,13 @@ import Camera from "./pages/Camera";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ApplicationSubmitted from "./pages/ApplicationSubmitted";
+
+// User Admin imports
+import AdminRoute from "./components/AdminRoute";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import EnthusiastApplications from "./pages/admin/EnthusiastApplications";
+import ManageUserAccounts from "./pages/admin/ManageUserAccounts";
+import ActivityLogs from "./pages/admin/ActivityLogs";
 
 function ComingSoon({ title }) {
 
@@ -132,6 +138,46 @@ function App() {
                             </ProtectedRoute>
                         }
                     />
+
+                    {/* User Admin pages */}
+
+                    <Route
+                        path="/admin"
+                        element={
+                            <AdminRoute>
+                                <AdminDashboard />
+                            </AdminRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/applications"
+                        element={
+                            <AdminRoute>
+                                <EnthusiastApplications />
+                            </AdminRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/users"
+                        element={
+                            <AdminRoute>
+                                <ManageUserAccounts />
+                            </AdminRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/activity-logs"
+                        element={
+                            <AdminRoute>
+                                <ActivityLogs />
+                            </AdminRoute>
+                        }
+                    />
+
+                    {/* Unknown routes */}
 
                     <Route
                         path="*"

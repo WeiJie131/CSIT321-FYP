@@ -41,7 +41,7 @@ function Login() {
                 message.includes("not active")
             ) {
                 setError(
-                    "Your account is pending approval or is currently unavailable. Please contact the administrator if necessary."
+                    "Your account is pending approval or is currently suspended. If you need any assistance, please contact us at support@gardenlens.sg"
                 );
 
             } else {

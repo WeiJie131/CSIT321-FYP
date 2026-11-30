@@ -1,4 +1,3 @@
-
 import { X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -6,7 +5,13 @@ import { useAuth } from "../context/AuthContext";
 
 function Sidebar({ isOpen, onClose }) {
 
-    const { user, profile, logout } = useAuth();
+    const {
+        user,
+        profile,
+        isUserAdmin,
+        logout
+    } = useAuth();
+
     const navigate = useNavigate();
 
     async function handleLogout() {
@@ -81,6 +86,14 @@ function Sidebar({ isOpen, onClose }) {
                     <Link to="/feedback" onClick={onClose}>
                         Feedback Form
                     </Link>
+
+                    {/* User Admin navigation */}
+
+                    {isUserAdmin && (
+                        <Link to="/admin" onClick={onClose}>
+                            Admin Dashboard
+                        </Link>
+                    )}
 
                     <hr />
 
