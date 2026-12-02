@@ -36,9 +36,8 @@ function Sidebar({ isOpen, onClose }) {
             )}
 
             <aside
-                className={`sidebar ${
-                    isOpen ? "sidebar-open" : ""
-                }`}
+                className={`sidebar ${isOpen ? "sidebar-open" : ""
+                    }`}
                 inert={!isOpen}
             >
 
@@ -64,46 +63,51 @@ function Sidebar({ isOpen, onClose }) {
                         </p>
                     )}
 
-                    <Link to="/" onClick={onClose}>
-                        Home
-                    </Link>
+                    {!isUserAdmin && (
+                        <>
 
-                    <Link to="/trails" onClick={onClose}>
-                        Trail Games
-                    </Link>
+                            <Link to="/" onClick={onClose}>
+                                Home
+                            </Link>
 
-                    <Link to="/favourites" onClick={onClose}>
-                        Favourites
-                    </Link>
+                            <Link to="/trails" onClick={onClose}>
+                                Trail Games
+                            </Link>
 
-                    <Link to="/history" onClick={onClose}>
-                        Recognition History
-                    </Link>
+                            <Link to="/favourites" onClick={onClose}>
+                                Favourites
+                            </Link>
 
-                    <Link to="/account" onClick={onClose}>
-                        Account Details
-                    </Link>
+                            <Link to="/history" onClick={onClose}>
+                                Recognition History
+                            </Link>
 
-                    <Link to="/feedback" onClick={onClose}>
-                        Feedback Form
-                    </Link>
+                            <Link to="/account" onClick={onClose}>
+                                Account Details
+                            </Link>
 
-                    {/* Plant Enthusiast navigation */}
-                    {isPlantEnthusiast && (
-                        <Link
-                            to="/enthusiast/contributions"
-                            onClick={onClose}
-                        >
-                            My Contributions
-                        </Link>
-                    )}
+                            <Link to="/feedback" onClick={onClose}>
+                                Feedback Form
+                            </Link>
 
-                    {/* User Admin navigation */}
+                            {/* Plant Enthusiast navigation */}
+                            {isPlantEnthusiast && (
+                                <Link
+                                    to="/enthusiast/contributions"
+                                    onClick={onClose}
+                                >
+                                    My Contributions
+                                </Link>
+                            )}
 
-                    {isUserAdmin && (
-                        <Link to="/admin" onClick={onClose}>
-                            Admin Dashboard
-                        </Link>
+                            {/* User Admin navigation */}
+
+                            {isUserAdmin && (
+                                <Link to="/admin" onClick={onClose}>
+                                    Admin Dashboard
+                                </Link>
+                            )}
+                        </>
                     )}
 
                     <hr />
