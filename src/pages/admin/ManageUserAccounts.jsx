@@ -67,8 +67,7 @@ const STATUSES = [
     { value: "all", label: "All Statuses" },
     { value: "active", label: "Active" },
     { value: "suspended", label: "Suspended" },
-    { value: "pending", label: "Pending" },
-    { value: "rejected", label: "Rejected" }
+    { value: "pending", label: "Pending" }
 ];
 
 const CATEGORY_LABELS = {
