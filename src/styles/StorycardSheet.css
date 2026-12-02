@@ -1,0 +1,246 @@
+
+.storycard-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  height: 30dvh;
+  min-height: 190px;
+
+  background: #f8f7ef;
+  color: #173d25;
+
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  transition: height 0.35s ease;
+}
+
+.storycard-sheet.expanded {
+  height: 94dvh;
+}
+
+.storycard-preview {
+  height: 100%;
+  padding: 12px 18px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.storycard-drag-handle {
+  width: 48px;
+  height: 5px;
+  background: #a8b6a3;
+  border-radius: 10px;
+  margin: 0 auto 8px;
+}
+
+.storycard-preview-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.storycard-preview-info img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.storycard-preview-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.storycard-match-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #487447;
+}
+
+.storycard-preview-text h2 {
+  font-size: 19px;
+  margin: 5px 0;
+}
+
+.storycard-preview-text p,
+.storycard-preview-text small {
+  color: #607461;
+  font-size: 12px;
+}
+
+.storycard-retake {
+  border: 1px solid #c2d2c0;
+  border-radius: 18px;
+  background: transparent;
+  color: #173d25;
+  padding: 7px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.storycard-swipe-instruction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  padding: 6px;
+  border-radius: 12px;
+  background: #e3eddd;
+  color: #28562e;
+}
+
+.storycard-swipe-instruction strong {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.storycard-swipe-instruction small {
+  font-size: 11px;
+}
+
+.swipe-up-icon {
+  animation: storycard-bounce 1.5s ease-in-out 2;
+}
+
+@keyframes storycard-bounce {
+  0%, 100% {
+    transform: translateY(3px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.storycard-expanded-handle {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+
+  border-bottom: 1px solid #e3e8dc;
+}
+
+.storycard-expanded-handle small {
+  font-size: 11px;
+  color: #648063;
+}
+
+.storycard-expanded-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 22px 40px;
+  line-height: 1.65;
+}
+
+.storycard-hero-image {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 16px 0 20px;
+}
+
+.storycard-expanded-content h1 {
+  font-size: 28px;
+  margin: 12px 0 4px;
+}
+
+.storycard-scientific-name {
+  color: #607461;
+  margin-top: 0;
+}
+
+.storycard-section {
+  margin-top: 24px;
+}
+
+.storycard-section h2 {
+  color: #20532b;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.storycard-section p {
+  color: #384b39;
+  white-space: pre-line;
+}
+
+@media (min-width: 700px) {
+  .storycard-sheet {
+    width: min(480px, 100%);
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storycard-sheet,
+  .swipe-up-icon {
+    transition: none;
+    animation: none;
+  }
+}
+
+.storycard-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.storycard-title-row h1 {
+  margin: 0;
+}
+
+.storycard-edit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  background: #e5eddd;
+  color: #225b31;
+  border: 1px solid #d4e1cf;
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.storycard-edit-icon:hover {
+  background: #d4e4cb;
+}
+
+/* Keyboard focus indicator */
+.storycard-edit-icon:focus-visible {
+  outline: 2px solid #225b31;
+  outline-offset: 3px;
+}

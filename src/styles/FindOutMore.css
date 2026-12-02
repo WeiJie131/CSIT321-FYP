@@ -1,0 +1,25 @@
+
+.storycard-find-more {
+  margin-top: 28px;
+  padding-bottom: 20px;
+}
+
+.storycard-find-more a {
+  display: inline-block;
+  color: #527352;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.storycard-find-more a:hover {
+  color: #173d25;
+}
+
+.storycard-find-more a:focus-visible {
+  outline: 2px solid #527352;
+  outline-offset: 4px;
+}

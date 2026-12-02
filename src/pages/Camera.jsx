@@ -3,6 +3,7 @@ import { ArrowLeft, ImagePlus, Camera as CameraIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ML_API_URL } from "../config/api";
 import ImageCropper from "../components/ImageCropper";
+import StorycardSheet from "../components/StorycardSheet";
 
 import "../styles/Camera.css";
 
@@ -191,13 +192,11 @@ const reader = new FileReader();
 }
    
 
-    
-
-  // Return to the homepage
   function goBack() {
     stopCamera();
     navigate("/");
   }
+
   async function recogniseImage() {
     if (!capturedImage) return;
 
@@ -385,75 +384,59 @@ const reader = new FileReader();
   />
 )}
       {bestPrediction && (
-        <div className="recognition-result-card">
-          <p className="result-label">Recognised Image</p>
-
-          <h2 className="result-name">
-            {displayNames[bestPrediction.class_name] ||
-              bestPrediction.class_name}
-          </h2>
-
-          <div className="match-score-row">
-            <span>Match score</span>
-            <strong>
-              {(bestPrediction.confidence * 100).toFixed(1)}%
-            </strong>
-          </div>
-
-          <div className="match-progress">
-            <div
-              className="match-progress-fill"
-              style={{
-                width: `${bestPrediction.confidence * 100}%`
-              }}
-            />
-          </div>
-
-          <p className="result-note">
-            AI-suggested identification
-          </p>
-        </div>
+        <StorycardSheet
+          prediction={bestPrediction}
+          displayName={
+            displayNames[bestPrediction.class_name] ||
+            bestPrediction.class_name
+          }
+          image={capturedImage}
+          onRetake={retakePhoto}
+        />
       )}
-      {/* Bottom camera controls */}
-      <footer className="camera-controls">
-        <div className="camera-control-placeholder" />
 
-        {/* Capture or retake button */}
-        <div className="shutter-container">
+      {/* Bottom camera controls */}
+      {!bestPrediction && (
+        <footer className="camera-controls">
+          <div className="camera-control-placeholder" />
+
+          {/* Capture or retake button */}
+          <div className="shutter-container">
+            <button
+              type="button"
+              className="shutter-button"
+              onClick={capturedImage ? retakePhoto : capturePhoto}
+              disabled={isRecognising || (!capturedImage && !cameraReady)}
+              aria-label={capturedImage ? "Retake photo" : "Capture photo"}
+            >
+              <span className="shutter-inner" />
+            </button>
+
+            {capturedImage && <span className="retake-label">Retake</span>}
+          </div>
+
+          {/* Upload image button */}
           <button
             type="button"
-            className="shutter-button"
-            onClick={capturedImage ? retakePhoto : capturePhoto}
-            disabled={isRecognising || (!capturedImage && !cameraReady)}
-            aria-label={capturedImage ? "Retake photo" : "Capture photo"}
+            className="gallery-button"
+            onClick={openGallery}
+            aria-label="Upload image from gallery"
           >
-            <span className="shutter-inner" />
+            <ImagePlus size={26} />
+
+            <span>Upload</span>
           </button>
 
-          {capturedImage && <span className="retake-label">Retake</span>}
-        </div>
-
-        {/* Upload image button */}
-        <button
-          type="button"
-          className="gallery-button"
-          onClick={openGallery}
-          aria-label="Upload image from gallery"
-        >
-          <ImagePlus size={26} />
-
-          <span>Upload</span>
-        </button>
-
-        {/* Hidden image file input */}
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          onChange={handleImageUpload}
-          hidden
-        />
-      </footer>
+          {/* Hidden image file input */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            hidden
+          />
+        </footer>
+      )}  
     </div>
   );
 }

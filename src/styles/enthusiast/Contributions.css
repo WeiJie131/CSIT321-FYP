@@ -1,0 +1,187 @@
+
+/* My Contributions page */
+.contributions-page {
+  min-height: 100dvh;
+  background: #f8f7ef;
+  color: #173d25;
+}
+
+.contributions-content {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 35px 20px 120px;
+  box-sizing: border-box;
+}
+
+.contributions-content h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: #173d25;
+}
+
+.contributions-subtitle {
+  color: #687b68;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* Status filters */
+.contributions-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.contributions-filters button {
+  padding: 10px 16px;
+  border: 1px solid #d7e0d0;
+  border-radius: 25px;
+  background: transparent;
+  color: #526b50;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.contributions-filters button.active {
+  background: #225b31;
+  color: white;
+  border-color: #225b31;
+}
+
+/* Contribution cards */
+.contribution-card {
+  background: #ffffff;
+  border: 1px solid #e0e8db;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(20, 50, 25, 0.04);
+}
+
+.contribution-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contribution-card-top h2 {
+  font-size: 19px;
+  color: #173d25;
+  margin: 0;
+}
+
+/* Review status */
+.contribution-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.contribution-status.pending {
+  color: #906a26;
+  background: #faf0d5;
+}
+
+.contribution-status.approved {
+  color: #2c683d;
+  background: #e0f0df;
+}
+
+.contribution-status.rejected {
+  color: #aa4949;
+  background: #f9e3e3;
+}
+
+.contribution-section {
+  color: #4d7251;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 12px 0 5px;
+}
+
+.contribution-date {
+  color: #829080;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+/* View Details */
+.contribution-details-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 13px 0 0;
+
+  background: transparent;
+  border: none;
+  border-top: 1px solid #edf0e9;
+
+  color: #225b31;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contribution-details {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f3f6ef;
+  border-radius: 10px;
+}
+
+.contribution-details h3 {
+  color: #285b33;
+  font-size: 14px;
+  margin: 14px 0 8px;
+}
+
+.contribution-details h3:first-child {
+  margin-top: 0;
+}
+
+.contribution-details p {
+  color: #495c49;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.contribution-details a {
+  color: #225b31;
+  overflow-wrap: anywhere;
+}
+
+/* Empty and error messages */
+.contributions-empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #849182;
+}
+
+.contributions-error {
+  color: #aa3030;
+  padding: 16px;
+}
+
+/* Desktop */
+@media (min-width: 700px) {
+  .contributions-content {
+    padding-top: 45px;
+  }
+}

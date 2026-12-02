@@ -1,0 +1,263 @@
+
+.suggest-edit-page {
+  min-height: 100dvh;
+  background: #f8f7ef;
+  color: #173d25;
+}
+
+.suggest-edit-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: #0c290c;
+  color: white;
+}
+
+.suggest-edit-header a {
+  display: flex;
+  color: white;
+  text-decoration: none;
+}
+
+.suggest-edit-header h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.suggest-edit-content {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 28px 20px 50px;
+}
+
+.suggest-edit-content h2 {
+  font-size: 25px;
+  margin: 0 0 5px;
+}
+
+.suggest-edit-scientific {
+  color: #6b7e69;
+  margin-bottom: 30px;
+}
+
+.suggest-edit-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggest-edit-content label {
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.suggest-edit-content select,
+.suggest-edit-content textarea,
+.suggest-edit-content input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  font: inherit;
+  color: #173d25;
+  background: white;
+  border: 1px solid #c8d3c5;
+  border-radius: 10px;
+}
+
+.suggest-edit-content textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.suggest-edit-original {
+  padding: 16px;
+  background: #e8eee3;
+  border-radius: 10px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.suggest-edit-content button {
+  margin-top: 24px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #225b31;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.suggest-edit-content button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.suggest-edit-error {
+  color: #aa3030;
+  font-size: 14px;
+}
+
+.suggest-edit-success {
+  padding: 25px;
+  background: #e8eee3;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+
+.suggest-edit-success a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #225b31;
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .suggest-edit-content {
+    padding-top: 40px;
+  }
+}
+
+
+.suggest-edit-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggest-edit-copy-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.suggest-edit-content .suggest-edit-copy-actions .suggest-edit-use-draft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #e5ecdd;
+  color: #173d25;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+
+.suggest-edit-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggest-edit-copy-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.suggest-edit-content .suggest-edit-copy-actions .suggest-edit-use-draft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #e5ecdd;
+  color: #173d25;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+
+.suggest-edit-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggest-edit-copy-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.suggest-edit-content .suggest-edit-copy-actions .suggest-edit-use-draft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #e5ecdd;
+  color: #173d25;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+}
+— Replace them with this CSS
+
+.suggest-edit-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggest-edit-copy-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.suggest-edit-content .suggest-edit-copy-actions .suggest-edit-use-draft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #e5ecdd;
+  color: #173d25;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.suggest-edit-content .suggest-edit-copy-actions .suggest-edit-use-draft:hover:not(:disabled) {
+  background: #d0e0c8;
+}
+
+.suggest-edit-content .suggest-edit-copy-actions .suggest-edit-use-draft:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -9,6 +9,7 @@ function Sidebar({ isOpen, onClose }) {
         user,
         profile,
         isUserAdmin,
+        isPlantEnthusiast,
         logout
     } = useAuth();
 
@@ -86,6 +87,16 @@ function Sidebar({ isOpen, onClose }) {
                     <Link to="/feedback" onClick={onClose}>
                         Feedback Form
                     </Link>
+
+                    {/* Plant Enthusiast navigation */}
+                    {isPlantEnthusiast && (
+                        <Link
+                            to="/enthusiast/contributions"
+                            onClick={onClose}
+                        >
+                            My Contributions
+                        </Link>
+                    )}
 
                     {/* User Admin navigation */}
 
