@@ -1,0 +1,254 @@
+
+/* Member homepage */
+.member-home {
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 30px 20px 130px;
+  box-sizing: border-box;
+  color: #173d25;
+}
+
+/* Welcome section */
+.member-welcome {
+  margin-bottom: 35px;
+}
+
+.member-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: #698166;
+  margin-bottom: 10px;
+}
+
+.member-welcome h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 500;
+  margin: 0 0 12px;
+  color: #173d25;
+}
+
+.member-welcome > p:last-child {
+  color: #647963;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Homepage sections */
+.member-section {
+  margin-bottom: 38px;
+}
+
+.member-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.member-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 21px;
+  font-weight: 600;
+  color: #173d25;
+  margin: 0;
+}
+
+.member-section-heading a {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #376c3d;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Recent contributions */
+.member-contribution {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  padding: 17px;
+  margin-bottom: 10px;
+
+  background: #ffffff;
+  border: 1px solid #e0e8db;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.member-contribution h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  color: #173d25;
+}
+
+.member-contribution p {
+  margin: 0;
+  font-size: 13px;
+  color: #698166;
+  text-transform: capitalize;
+}
+
+.member-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.member-status.pending {
+  background: #faf0d5;
+  color: #906a26;
+}
+
+.member-status.approved {
+  background: #e0f0df;
+  color: #2c683d;
+}
+
+.member-status.rejected {
+  background: #f9e3e3;
+  color: #aa4949;
+}
+
+/* Favourites image previews */
+.member-image-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.member-image-placeholder {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e8eee3;
+  color: #96aa92;
+  border: 1px solid #dce6d7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Images can replace placeholders later */
+.member-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #82917e;
+}
+
+.member-empty {
+  padding: 20px;
+  border-radius: 12px;
+  background: #edf1e9;
+  color: #71846e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Trail Games and Plant Quizzes */
+.member-feature {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #dce6d7;
+  border-radius: 16px;
+  background: #ffffff;
+  text-decoration: none;
+  color: inherit;
+}
+
+.member-feature-image {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e3ebdc;
+  color: #427349;
+}
+
+/* Bottom half of the feature section */
+.member-feature-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px;
+}
+
+.member-feature-info h3 {
+  margin: 0 0 8px;
+  color: #173d25;
+  font-size: 18px;
+}
+
+.member-feature-info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b8069;
+}
+
+.member-coming-soon {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 11px;
+  background: #e8eee3;
+  color: #527551;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Interactions */
+a.member-feature:hover,
+.member-contribution:hover {
+  border-color: #a9c5a4;
+}
+
+.member-section-heading a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+  .member-home {
+    padding: 25px 18px 125px;
+  }
+
+  .member-welcome {
+    margin-bottom: 28px;
+  }
+
+  .member-section {
+    margin-bottom: 30px;
+  }
+
+  .member-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .member-image-previews {
+    gap: 8px;
+  }
+
+  .member-feature-image {
+    height: 130px;
+  }
+}

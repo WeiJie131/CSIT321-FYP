@@ -6,6 +6,8 @@ const supabase = require("./config/supabase");
 
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const storycardRoutes = require("./routes/storycardRoutes");
+const contributionRoutes = require("./routes/contributionRoutes");
 
 const app = express();
 
@@ -53,6 +55,12 @@ app.use("/api/auth", authRoutes);
 
 // User Admin routes
 app.use("/api/admin", adminRoutes);
+
+// Public storycard routes
+app.use("/api/storycards", storycardRoutes);
+
+// Plant Enthusiast contributions
+app.use("/api/contributions", contributionRoutes);
 
 // Test Supabase connection
 app.get("/", async (req, res) => {

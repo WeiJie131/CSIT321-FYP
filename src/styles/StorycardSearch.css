@@ -1,0 +1,155 @@
+
+.storycard-search {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.storycard-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  background: #e5ecdd;
+  color: #58745a;
+  border: 1px solid transparent;
+  border-radius: 30px;
+}
+
+.storycard-search-bar:focus-within {
+  border-color: #83a481;
+}
+
+.storycard-search-bar input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #173d25;
+  font: inherit;
+  font-size: 14px;
+}
+
+.storycard-search-bar input::placeholder {
+  color: #91a08e;
+}
+
+.storycard-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #58745a;
+  cursor: pointer;
+}
+
+.storycard-search-results {
+  margin-top: 25px;
+}
+
+.storycard-search-count {
+  margin: 0 0 22px;
+  color: #173d25;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.storycard-search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 16px;
+}
+
+.storycard-search-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #173d25;
+  font: inherit;
+  cursor: pointer;
+}
+
+.storycard-search-thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 125px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dfe9d8;
+  color: #5b805b;
+  overflow: hidden;
+  transition: background 0.2s ease;
+}
+
+.storycard-search-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storycard-search-item:hover .storycard-search-thumbnail {
+  background: #cddfc7;
+}
+
+.storycard-search-item:focus-visible {
+  outline: 2px solid #225b31;
+  outline-offset: 5px;
+  border-radius: 10px;
+}
+
+.storycard-search-name {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.storycard-search-scientific {
+  font-size: 11px;
+  font-style: italic;
+  color: #71846e;
+  text-align: center;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.storycard-search-message {
+  padding: 25px 15px;
+  text-align: center;
+  color: #71846e;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .storycard-search-bar {
+    padding: 12px 15px;
+  }
+
+  .storycard-search-grid {
+    gap: 24px 12px;
+  }
+
+  .storycard-search-thumbnail {
+    max-width: 105px;
+  }
+
+  .storycard-search-name {
+    font-size: 12px;
+  }
+
+  .storycard-search-scientific {
+    font-size: 10px;
+  }
+}

@@ -24,6 +24,11 @@ import EnthusiastApplications from "./pages/admin/EnthusiastApplications";
 import ManageUserAccounts from "./pages/admin/ManageUserAccounts";
 import ActivityLogs from "./pages/admin/ActivityLogs";
 
+import EnthusiastRoute from "./components/EnthusiastRoute";
+import SuggestEdit from "./pages/enthusiast/SuggestEdit";
+import Contributions from "./pages/enthusiast/Contributions";
+import StorycardPage from "./pages/StorycardPage";
+
 function ComingSoon({ title }) {
 
     return (
@@ -102,7 +107,9 @@ function App() {
                     <Route
                         path="/trails"
                         element={
-                            <ComingSoon title="Trail Games" />
+                            <ProtectedRoute>
+                                <ComingSoon title="Trail Games" />
+                            </ProtectedRoute>
                         }
                     />
 
@@ -136,6 +143,25 @@ function App() {
                                     title="Account Details"
                                 />
                             </ProtectedRoute>
+                        }
+                    />
+
+                    {/* Plant Enthusiast pages */}
+                    <Route
+                        path="/storycards/:classCode/suggest-edit"
+                        element={
+                            <EnthusiastRoute>
+                                <SuggestEdit />
+                            </EnthusiastRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/enthusiast/contributions"
+                        element={
+                            <EnthusiastRoute>
+                                <Contributions />
+                            </EnthusiastRoute>
                         }
                     />
 
@@ -176,6 +202,8 @@ function App() {
                             </AdminRoute>
                         }
                     />
+
+                    <Route path="/storycards/:id" element={<StorycardPage />} />
 
                     {/* Unknown routes */}
 
