@@ -542,10 +542,6 @@ export default function AdminDashboard() {
                                     Suspended
                                 </option>
 
-                                <option value="rejected">
-                                    Rejected
-                                </option>
-
                             </select>
 
                             <button
