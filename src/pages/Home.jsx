@@ -27,14 +27,15 @@ function Home() {
         return <p>Loading...</p>;
     }
 
-
     if (user && profile?.account_status !== "active") {
         return <Navigate to="/login" replace />;
     }
 
-    const showOriginalHome =
-        !user || isUserAdmin || isPlatformManager;
+    if (isUserAdmin) {
+        return <Navigate to="/admin" replace />;
+    }
 
+    const showOriginalHome = !user || isPlatformManager;
 
     return (
         <div className="home-page">
