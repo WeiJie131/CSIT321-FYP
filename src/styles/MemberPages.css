@@ -1,0 +1,302 @@
+/* Shared layout for Feedback, Favourites and Recognition History */
+.member-page {
+  min-height: 100dvh;
+  background: #f8f7ef;
+  color: #173d25;
+}
+
+.member-page-content {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 35px 20px 130px;
+  box-sizing: border-box;
+}
+
+.member-page-content h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: #173d25;
+}
+
+.member-page-subtitle {
+  color: #687b68;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.member-page-error {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f9e3e3;
+  color: #aa4949;
+  font-size: 14px;
+}
+
+.member-page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 35px 20px;
+  border-radius: 14px;
+  background: #edf1e9;
+  color: #71846e;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.member-primary-button,
+.member-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.member-primary-button {
+  border: none;
+  background: #225b31;
+  color: #ffffff;
+}
+
+.member-primary-button:hover:not(:disabled) {
+  background: #1a4826;
+}
+
+.member-primary-button:disabled {
+  background: #9fb39c;
+  cursor: not-allowed;
+}
+
+.member-secondary-button {
+  border: 1px solid #c2d2c0;
+  background: transparent;
+  color: #225b31;
+}
+
+.member-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 15px;
+  background: #e5eddd;
+  color: #376c3d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- Feedback ---------- */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d0dcca;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #173d25;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.feedback-form textarea:focus {
+  outline: 2px solid #225b31;
+  outline-offset: 1px;
+}
+
+.feedback-count {
+  align-self: flex-end;
+  color: #829080;
+  font-size: 12px;
+}
+
+.feedback-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 35px 20px;
+  border-radius: 16px;
+  background: #e0f0df;
+  color: #2c683d;
+  text-align: center;
+}
+
+.feedback-success h2 {
+  font-size: 20px;
+  margin: 4px 0 0;
+}
+
+.feedback-success p {
+  color: #4d7251;
+  font-size: 14px;
+}
+
+.feedback-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ---------- Favourites ---------- */
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.favourite-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e0e8db;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(20, 50, 25, 0.04);
+}
+
+.favourite-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.favourite-card-image {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8eee3;
+  color: #96aa92;
+}
+
+.favourite-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favourite-card-text {
+  padding: 12px;
+}
+
+.favourite-card-text h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.favourite-card-text p {
+  margin: 0;
+  color: #70836d;
+  font-size: 12px;
+}
+
+.favourite-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #225b31;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.favourite-remove:disabled {
+  opacity: 0.6;
+}
+
+/* ---------- Recognition History ---------- */
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e0e8db;
+  border-radius: 15px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.history-thumbnail {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8eee3;
+  color: #96aa92;
+}
+
+.history-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.history-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-text h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.history-date {
+  color: #4d7251;
+  font-size: 13px;
+}
+
+.history-score {
+  margin-top: 2px;
+  color: #829080;
+  font-size: 12px;
+}
+
+.history-arrow {
+  color: #96aa92;
+  flex-shrink: 0;
+}

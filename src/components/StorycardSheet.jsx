@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 
 import "../styles/StorycardSheet.css";
 import FindOutMore from "./FindOutMore";
+import BookmarkButton from "./BookmarkButton";
 
 
 function StoryCardSheet({ prediction, displayName, image, onRetake }) {
@@ -160,14 +161,19 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
               </small>
             </div>
 
-            <button
-              type="button"
-              className="storycard-retake"
-              onPointerDown={event => event.stopPropagation()}
-              onClick={onRetake}
-            >
-              Retake
-            </button>
+            <div className="storycard-preview-actions">
+              {/* Save to Favourites (logged-in users only) */}
+              <BookmarkButton storycardId={storycard?.id} />
+
+              <button
+                type="button"
+                className="storycard-retake"
+                onPointerDown={event => event.stopPropagation()}
+                onClick={onRetake}
+              >
+                Retake
+              </button>
+            </div>
           </div>
 
           <div className="storycard-swipe-instruction">
@@ -214,6 +220,9 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
                   <Pencil size={20} strokeWidth={1.8} />
                 </button>
               )}
+
+              {/* Save to Favourites (logged-in users only) */}
+              <BookmarkButton storycardId={storycard?.id} />
             </div>
 
             {storycard?.scientific_name && (

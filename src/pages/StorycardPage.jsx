@@ -9,6 +9,7 @@ import { getStorycardById, getStorycardImageUrl } from "../services/storycardSer
 
 import "../styles/StorycardPage.css";
 import FindOutMore from "../components/FindOutMore";
+import BookmarkButton from "../components/BookmarkButton";
 
 const plantSections = [
   { key: "overview", title: "Overview" },
@@ -112,17 +113,22 @@ function StorycardPage() {
             <div className="storycard-page-title-row">
               <h1>{storycard.name}</h1>
 
-              {isPlantEnthusiast && !isArchitecture && storycard.class_code && (
-                <Link
-                  to={`/storycards/${storycard.class_code}/suggest-edit`}
-                  state={{ from: `/storycards/${storycard.id}` }}
-                  className="storycard-page-edit"
-                  aria-label="Suggest an edit"
-                  title="Suggest an edit"
-                >
-                  <Pencil size={19} />
-                </Link>
-              )}
+              <div className="storycard-page-actions">
+                {isPlantEnthusiast && !isArchitecture && storycard.class_code && (
+                  <Link
+                    to={`/storycards/${storycard.class_code}/suggest-edit`}
+                    state={{ from: `/storycards/${storycard.id}` }}
+                    className="storycard-page-edit"
+                    aria-label="Suggest an edit"
+                    title="Suggest an edit"
+                  >
+                    <Pencil size={19} />
+                  </Link>
+                )}
+
+                {/* Save to Favourites (logged-in users only) */}
+                <BookmarkButton storycardId={storycard.id} />
+              </div>
             </div>
 
             {storycard.scientific_name && (
