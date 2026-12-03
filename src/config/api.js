@@ -6,7 +6,11 @@ let ML_API_URL;
 if (import.meta.env.DEV) {
 
     // Laptop or mobile Wi-Fi development
-    API_URL = `http://${hostname}:5000`;
+    // Default backend port is 5000. On a Mac, port 5000 is often taken by
+    // AirPlay Receiver, so add VITE_API_PORT=5001 to the root .env file
+    // (and PORT=5001 in backend/.env) if you run the backend on 5001.
+    const apiPort = import.meta.env.VITE_API_PORT || 5000;
+    API_URL = `http://${hostname}:${apiPort}`;
     ML_API_URL = `http://${hostname}:8000`;
 
 } else {

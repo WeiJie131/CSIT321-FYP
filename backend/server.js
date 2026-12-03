@@ -8,6 +8,9 @@ const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const storycardRoutes = require("./routes/storycardRoutes");
 const contributionRoutes = require("./routes/contributionRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
+const favouriteRoutes = require("./routes/favouriteRoutes");
+const historyRoutes = require("./routes/historyRoutes");
 
 const app = express();
 
@@ -61,6 +64,15 @@ app.use("/api/storycards", storycardRoutes);
 
 // Plant Enthusiast contributions
 app.use("/api/contributions", contributionRoutes);
+
+// Feedback form (logged-in users)
+app.use("/api/feedback", feedbackRoutes);
+
+// Favourites / bookmarks (logged-in users)
+app.use("/api/favourites", favouriteRoutes);
+
+// Recognition history (logged-in users)
+app.use("/api/history", historyRoutes);
 
 // Test Supabase connection
 app.get("/", async (req, res) => {

@@ -28,6 +28,9 @@ import EnthusiastRoute from "./components/EnthusiastRoute";
 import SuggestEdit from "./pages/enthusiast/SuggestEdit";
 import Contributions from "./pages/enthusiast/Contributions";
 import StorycardPage from "./pages/StorycardPage";
+import Feedback from "./pages/Feedback";
+import Favourites from "./pages/Favourites";
+import RecognitionHistory from "./pages/RecognitionHistory";
 
 function ComingSoon({ title }) {
 
@@ -100,7 +103,9 @@ function App() {
                     <Route
                         path="/feedback"
                         element={
-                            <ComingSoon title="Feedback Form" />
+                            <ProtectedRoute>
+                                <Feedback />
+                            </ProtectedRoute>
                         }
                     />
 
@@ -119,7 +124,7 @@ function App() {
                         path="/favourites"
                         element={
                             <ProtectedRoute>
-                                <ComingSoon title="Favourites" />
+                                <Favourites />
                             </ProtectedRoute>
                         }
                     />
@@ -128,9 +133,7 @@ function App() {
                         path="/history"
                         element={
                             <ProtectedRoute>
-                                <ComingSoon
-                                    title="Recognition History"
-                                />
+                                <RecognitionHistory />
                             </ProtectedRoute>
                         }
                     />

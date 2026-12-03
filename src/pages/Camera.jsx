@@ -4,11 +4,15 @@ import { useNavigate } from "react-router-dom";
 import { ML_API_URL } from "../config/api";
 import ImageCropper from "../components/ImageCropper";
 import StorycardSheet from "../components/StorycardSheet";
+import { useAuth } from "../context/AuthContext";
+import { createThumbnail, saveToHistory } from "../services/historyService";
 
 import "../styles/Camera.css";
 
 function Camera() {
   const navigate = useNavigate();
+  const { user, profile } = useAuth();
+  const isLoggedIn = Boolean(user) && profile?.account_status === "active";
 
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -241,6 +245,7 @@ const reader = new FileReader();
         setRecognitionError("Unable to confidently identify this object.");
       } else {
         setPredictions(result.top3);
+        recordHistory(result.top3, capturedImage);
       }
     } catch (error) {
       setRecognitionError(error.message);
@@ -248,6 +253,35 @@ const reader = new FileReader();
       setIsRecognising(false);
     }
   }
+  // Save a successful recognition to Recognition History straight away
+  // (logged-in users only). Runs in the background so it never slows
+  // down or blocks the result being shown.
+  async function recordHistory(topPredictions, photo) {
+    if (!isLoggedIn || !Array.isArray(topPredictions) || !topPredictions.length) {
+      return;
+    }
+
+    const best = topPredictions.reduce((top, current) =>
+      current.confidence > top.confidence ? current : top,
+    );
+
+    // "Others" means nothing was recognised, so it is not saved
+    if (!best?.class_name || best.class_name === "Others") return;
+
+    try {
+      const thumbnail = await createThumbnail(photo);
+
+      await saveToHistory({
+        className: best.class_name,
+        displayName: displayNames[best.class_name] || best.class_name,
+        confidence: best.confidence,
+        image: thumbnail,
+      });
+    } catch (error) {
+      console.error("Unable to save recognition history:", error.message);
+    }
+  }
+
   // Select the highest confidence prediction
   const bestPrediction =
     predictions.length > 0

@@ -15,6 +15,8 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 import { getMyContributions } from "../services/contributionService";
+import { getFavourites } from "../services/favouriteService";
+import { getStorycardImageUrl } from "../services/storycardService";
 
 import "../styles/MemberHome.css";
 
@@ -24,6 +26,24 @@ function MemberHome() {
   const [recentContributions, setRecentContributions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [recentFavourites, setRecentFavourites] = useState([]);
+
+  // Show the three most recently saved favourites
+  useEffect(() => {
+    let active = true;
+
+    getFavourites()
+      .then((records) => {
+        if (active) setRecentFavourites(records.slice(0, 3));
+      })
+      .catch(() => {
+        // Keep the empty placeholders if favourites can't load
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Only Plant Enthusiasts need their contribution history
   useEffect(() => {
@@ -125,7 +145,7 @@ function MemberHome() {
         </section>
       )}
 
-      {/* Favourites - design shell */}
+      {/* Favourites - three most recent bookmarks */}
       <section className="member-section">
         <div className="member-section-heading">
           <h2>
@@ -139,15 +159,43 @@ function MemberHome() {
         </div>
 
         <div className="member-image-previews">
-          {[1, 2, 3].map((slot) => (
-            <div key={slot} className="member-image-placeholder">
-              <Image size={24} />
-            </div>
-          ))}
+          {[0, 1, 2].map((slot) => {
+            const favourite = recentFavourites[slot];
+            const card = favourite?.storycards;
+
+            if (!favourite) {
+              return (
+                <div key={slot} className="member-image-placeholder">
+                  <Image size={24} />
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={favourite.id}
+                to={`/storycards/${favourite.storycard_id}`}
+                className="member-image-placeholder"
+                title={card?.name}
+                aria-label={card?.name || "Saved storycard"}
+              >
+                {card?.image_path ? (
+                  <img
+                    src={getStorycardImageUrl(card.image_path)}
+                    alt={card.name}
+                  />
+                ) : (
+                  <Image size={24} />
+                )}
+              </Link>
+            );
+          })}
         </div>
 
         <p className="member-hint">
-          Your recently saved storycards will appear here.
+          {recentFavourites.length > 0
+            ? "Your recently saved storycards."
+            : "Tap the bookmark icon on a storycard to save it here."}
         </p>
       </section>
 
