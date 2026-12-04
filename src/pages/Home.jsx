@@ -35,7 +35,11 @@ function Home() {
         return <Navigate to="/admin" replace />;
     }
 
-    const showOriginalHome = !user || isPlatformManager;
+    if (isPlatformManager) {
+        return <Navigate to="/platform-manager" replace />;
+    }
+
+    const showOriginalHome = !user;
 
     return (
         <div className="home-page">
