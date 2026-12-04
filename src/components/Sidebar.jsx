@@ -83,10 +83,6 @@ function Sidebar({ isOpen, onClose }) {
                                 Recognition History
                             </Link>
 
-                            <Link to="/account" onClick={onClose}>
-                                Account Details
-                            </Link>
-
                             <Link to="/feedback" onClick={onClose}>
                                 Feedback Form
                             </Link>
