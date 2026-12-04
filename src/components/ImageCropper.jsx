@@ -17,19 +17,32 @@ export default function ImageCropper({
   const [error, setError] = useState("");
 
   async function handleConfirmCrop() {
-    if (!croppedAreaPixels) return;
+  if (!croppedAreaPixels) return;
 
-    try {
-      const croppedImage = await getCroppedImage(
-        image,
-        croppedAreaPixels
-      );
+  setError("");
 
-      onCropComplete(croppedImage);
-    } catch (error) {
-      setError("Unable to crop image. Please try again.");
-    }
+  // Check the original cropped image resolution
+  const { width, height } = croppedAreaPixels;
+
+  if (width < 224 || height < 224) {
+    setError(
+      "The selected area is too small. Please zoom out slightly or take a closer photograph."
+    );
+    return;
   }
+
+  try {
+    const croppedImage = await getCroppedImage(
+      image,
+      croppedAreaPixels
+    );
+
+    onCropComplete(croppedImage);
+
+  } catch (error) {
+    setError("Unable to crop image. Please try again.");
+  }
+}
 
   function handleReset() {
     setCrop({ x: 0, y: 0 });

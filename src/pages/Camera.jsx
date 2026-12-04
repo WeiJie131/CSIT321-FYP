@@ -20,6 +20,7 @@ function Camera() {
   const fileInputRef = useRef(null);
 
   const [capturedImage, setCapturedImage] = useState(null);
+  const [originalImage, setOriginalImage] = useState(null);
   const [cameraError, setCameraError] = useState("");
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraAttempt, setCameraAttempt] = useState(0);
@@ -114,45 +115,47 @@ function Camera() {
 
   // Capture a photograph
   function capturePhoto() {
-  const video = videoRef.current;
-  const canvas = canvasRef.current;
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
 
-  if (
-    !video ||
-    !canvas ||
-    !cameraReady ||
-    !video.videoWidth ||
-    !video.videoHeight
-  ) {
-    return;
+    if (
+      !video ||
+      !canvas ||
+      !cameraReady ||
+      !video.videoWidth ||
+      !video.videoHeight
+    ) {
+      return;
+    }
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const imageData = canvas.toDataURL("image/jpeg", 0.95);
+
+    setOriginalImage(imageData);
+    setCapturedImage(imageData);
+    setShowCropper(true);
+    setPredictions([]);
+    setRecognitionError("");
+
+    setCameraReady(false);
+
+    stopCamera();
   }
-
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-
-  const context = canvas.getContext("2d");
-
-  if (!context) return;
-
-  context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-  const imageData = canvas.toDataURL("image/jpeg", 0.95);
-
-  setCapturedImage(imageData);
-  setShowCropper(true);
-  setPredictions([]);
-  setRecognitionError("");
-
-  setCameraReady(false);
-
-  stopCamera();
-}
 
   // Retake a photograph
   function retakePhoto() {
     setCameraReady(false);
     setCapturedImage(null);
     setCameraError("");
+    setOriginalImage(null);
 
     // Clear previous recognition results
     setPredictions([]);
@@ -175,26 +178,26 @@ function Camera() {
       alert("Please select a valid image file.");
       return;
     }
-const reader = new FileReader();
+    const reader = new FileReader();
 
-  reader.onload = () => {
-    stopCamera();
-    setCameraReady(false);
-    setCapturedImage(reader.result);
-    setShowCropper(true);
-    setPredictions([]);
-    setRecognitionError("");
+    reader.onload = () => {
+      stopCamera();
+      setCameraReady(false);
+      setOriginalImage(reader.result);
+      setCapturedImage(reader.result);
+      setShowCropper(true);
+      setPredictions([]);
+      setRecognitionError("");
 
-    console.log("Gallery image loaded - opening cropper");
-  };
+      console.log("Gallery image loaded - opening cropper");
+    };
 
-  reader.onerror = () => {
-    alert("Unable to read the selected image.");
-  };
+    reader.onerror = () => {
+      alert("Unable to read the selected image.");
+    };
 
-  reader.readAsDataURL(file);
-}
-   
+    reader.readAsDataURL(file);
+  }
 
   function goBack() {
     stopCamera();
@@ -224,13 +227,10 @@ const reader = new FileReader();
       }
 
       // Send image to the ML service
-      const response = await fetch(
-        `${ML_API_URL}/predict`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      const response = await fetch(`${ML_API_URL}/predict`, {
+        method: "POST",
+        body: formData,
+      });
       if (!response.ok) {
         throw new Error("Image recognition failed.");
       }
@@ -257,7 +257,11 @@ const reader = new FileReader();
   // (logged-in users only). Runs in the background so it never slows
   // down or blocks the result being shown.
   async function recordHistory(topPredictions, photo) {
-    if (!isLoggedIn || !Array.isArray(topPredictions) || !topPredictions.length) {
+    if (
+      !isLoggedIn ||
+      !Array.isArray(topPredictions) ||
+      !topPredictions.length
+    ) {
       return;
     }
 
@@ -286,8 +290,8 @@ const reader = new FileReader();
   const bestPrediction =
     predictions.length > 0
       ? predictions.reduce((best, current) =>
-        current.confidence > best.confidence ? current : best,
-      )
+          current.confidence > best.confidence ? current : best,
+        )
       : null;
   const displayNames = {
     "Z1.1_Tanglin_Gate": "Tanglin Gate",
@@ -374,55 +378,51 @@ const reader = new FileReader();
 
         {/* Camera focus frame */}
 
-
         <canvas ref={canvasRef} hidden />
       </main>
-   
-{/* Crop & Adjust button */}
-{capturedImage && !showCropper && !isRecognising && (
-  <button
-    type="button"
-    className="crop-adjust-button"
-    onClick={() => setShowCropper(true)}
-  >
-    Crop & Adjust
-  </button>
-)}
 
-{/* Recognise Image button */}
-{capturedImage && !bestPrediction && !showCropper && (
-  <button
-    type="button"
-    className="recognise-button"
-    onClick={recogniseImage}
-    disabled={isRecognising}
-  >
-    {isRecognising
-      ? "Recognising..."
-      : "Recognise Image"}
-  </button>
-)}
+      {/* Crop & Adjust button */}
+      {capturedImage && !showCropper && !isRecognising && (
+        <button
+          type="button"
+          className="crop-adjust-button"
+          onClick={() => setShowCropper(true)}
+        >
+          Crop & Adjust
+        </button>
+      )}
+
+      {/* Recognise Image button */}
+      {capturedImage && !bestPrediction && !showCropper && (
+        <button
+          type="button"
+          className="recognise-button"
+          onClick={recogniseImage}
+          disabled={isRecognising}
+        >
+          {isRecognising ? "Recognising..." : "Recognise Image"}
+        </button>
+      )}
       {recognitionError && <p>{recognitionError}</p>}
       {showCropper && capturedImage && (
-  <ImageCropper
-    image={capturedImage}
-    onCropComplete={(croppedImage) => {
-      setCapturedImage(croppedImage);
-      setShowCropper(false);
-      setPredictions([]);
-      setRecognitionError("");
-    }}
-    onCancel={() => {
-      setShowCropper(false);
-    }}
-  />
-)}
+        <ImageCropper
+          image={originalImage || capturedImage}
+          onCropComplete={(croppedImage) => {
+            setCapturedImage(croppedImage);
+            setShowCropper(false);
+            setPredictions([]);
+            setRecognitionError("");
+          }}
+          onCancel={() => {
+            setShowCropper(false);
+          }}
+        />
+      )}
       {bestPrediction && (
         <StorycardSheet
           prediction={bestPrediction}
           displayName={
-            displayNames[bestPrediction.class_name] ||
-            bestPrediction.class_name
+            displayNames[bestPrediction.class_name] || bestPrediction.class_name
           }
           image={capturedImage}
           onRetake={retakePhoto}
@@ -470,7 +470,7 @@ const reader = new FileReader();
             hidden
           />
         </footer>
-      )}  
+      )}
     </div>
   );
 }
