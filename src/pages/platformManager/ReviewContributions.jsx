@@ -4,6 +4,7 @@ import { ArrowLeft, RefreshCw, FilePenLine } from "lucide-react";
 
 import Header from "../../components/Header";
 import Sidebar from "../../components/Sidebar";
+import Pagination from "../../components/Pagination";
 
 import {
     approveContribution,
@@ -27,6 +28,8 @@ const actionFilters = [
     { value: "edit", label: "Storycard Edit" }
 ];
 
+const PAGE_SIZE = 10;
+
 export default function ReviewContributions() {
     const navigate = useNavigate();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -35,6 +38,9 @@ export default function ReviewContributions() {
     const [actionType, setActionType] = useState("all");
     const [contributions, setContributions] = useState([]);
     const [counts, setCounts] = useState({ pending: 0, approved: 0, rejected: 0 });
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalContributions, setTotalContributions] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
@@ -55,12 +61,29 @@ export default function ReviewContributions() {
                 const result = await getPlatformManagerContributions({
                     status,
                     actionType,
+                    page,
+                    limit: PAGE_SIZE,
                     signal: controller.signal
                 });
 
                 if (!active) return;
-                setContributions(result.contributions || []);
+                const nextTotalPages = Math.max(
+                    1,
+                    result.pagination?.totalPages || 1
+                );
+                setTotalPages(nextTotalPages);
+                setTotalContributions(
+                    result.pagination?.totalContributions ??
+                        (result.contributions || []).length
+                );
                 setCounts(result.counts || { pending: 0, approved: 0, rejected: 0 });
+
+                if (page > nextTotalPages) {
+                    setPage(nextTotalPages);
+                    return;
+                }
+
+                setContributions(result.contributions || []);
             } catch (err) {
                 if (!active || err.name === "AbortError") return;
                 setError(err.message || "Unable to load contributions.");
@@ -75,7 +98,7 @@ export default function ReviewContributions() {
             active = false;
             controller.abort();
         };
-    }, [status, actionType, refreshKey]);
+    }, [status, actionType, page, refreshKey]);
 
     async function handleApprove(id) {
         setBusyId(id);
@@ -166,6 +189,7 @@ export default function ReviewContributions() {
                             }`}
                             onClick={() => {
                                 setStatus(tab.value);
+                                setPage(1);
                                 setRejectingId(null);
                                 setNotice("");
                                 setError("");
@@ -184,7 +208,10 @@ export default function ReviewContributions() {
                             className={`admin-category-tab ${
                                 actionType === filter.value ? "admin-category-active" : ""
                             }`}
-                            onClick={() => setActionType(filter.value)}
+                            onClick={() => {
+                                setActionType(filter.value);
+                                setPage(1);
+                            }}
                         >
                             {filter.label}
                         </button>
@@ -240,7 +267,7 @@ export default function ReviewContributions() {
                                                 <strong>
                                                     {isAddition
                                                         ? "Add New Storycard"
-                                                        : `Change: ${item.section_name.replaceAll("_", " ")}`}
+                                                        : `Change: ${(item.section_name || "section").replaceAll("_", " ")}`}
                                                 </strong>{" "}
                                                 · By {item.submitter_name}
                                             </p>
@@ -395,6 +422,16 @@ export default function ReviewContributions() {
                             );
                         })}
                     </div>
+                )}
+
+                {!loading && totalContributions > 0 && (
+                    <Pagination
+                        variant="dark"
+                        page={page}
+                        totalPages={totalPages}
+                        totalItems={totalContributions}
+                        onPageChange={setPage}
+                    />
                 )}
             </main>
         </div>

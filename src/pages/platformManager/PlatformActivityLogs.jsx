@@ -7,14 +7,9 @@ import {
     SlidersHorizontal,
     RefreshCw,
     History,
-    UserPlus,
     CheckCircle,
     XCircle,
-    FilePenLine,
     MessageSquareText,
-    Camera,
-    ChevronLeft,
-    ChevronRight,
     ChevronDown,
     ChevronUp,
     FileText,
@@ -22,38 +17,22 @@ import {
     UserRound
 } from "lucide-react";
 
+import Pagination from "../../components/Pagination";
 import { getPlatformManagerActivityLogs } from "../../services/platformManagerService";
 
 import "../../styles/admin/ActivityLogs.css";
+import "../../styles/platformManager/PlatformManagerDashboard.css";
 
 const PAGE_SIZE = 10;
 
 const ACTIVITY_TYPES = [
     { value: "all", label: "All Activities" },
-    { value: "contribution_submitted", label: "Contributions" },
-    { value: "contribution_approved", label: "Approved" },
-    { value: "contribution_rejected", label: "Rejected" },
-    { value: "feedback_submitted", label: "Feedback" },
-    { value: "plant_recognised", label: "Recognitions" },
-    { value: "account_created", label: "Accounts" }
+    { value: "contribution_approved", label: "Storycard Approved" },
+    { value: "contribution_rejected", label: "Storycard Rejected" },
+    { value: "feedback_reviewed", label: "Feedback Reviewed" }
 ];
 
 const ACTIVITY_CONFIG = {
-    account_created: {
-        label: "Account Created",
-        icon: UserPlus,
-        className: "created"
-    },
-    application_approved: {
-        label: "Enthusiast Approved",
-        icon: CheckCircle,
-        className: "approved"
-    },
-    contribution_submitted: {
-        label: "Storycard Submission",
-        icon: FilePenLine,
-        className: "created"
-    },
     contribution_approved: {
         label: "Storycard Approved",
         icon: CheckCircle,
@@ -64,15 +43,10 @@ const ACTIVITY_CONFIG = {
         icon: XCircle,
         className: "rejected"
     },
-    feedback_submitted: {
-        label: "Feedback Submitted",
+    feedback_reviewed: {
+        label: "Feedback Reviewed",
         icon: MessageSquareText,
         className: "unsuspended"
-    },
-    plant_recognised: {
-        label: "Plant Recognised",
-        icon: Camera,
-        className: "approved"
     }
 };
 
@@ -316,7 +290,7 @@ export default function PlatformActivityLogs() {
                     <div className="al-page-heading">
                         <h1>Activity Logs</h1>
                         <p>
-                            Monitor activities of all users and plant enthusiasts
+                            Monitor storycard approvals, rejections, and reviewed feedback
                         </p>
                     </div>
 
@@ -339,8 +313,7 @@ export default function PlatformActivityLogs() {
                         <div>
                             <h2>Activity History</h2>
                             <p>
-                                Track user & plant enthusiast submissions,
-                                feedback, recognitions and accounts
+                                Track approved and rejected storycards and reviewed feedback
                             </p>
                         </div>
                         <History size={27} />
@@ -584,37 +557,12 @@ export default function PlatformActivityLogs() {
                         !logsLoading &&
                         !logsError &&
                         totalLogs > 0 && (
-                            <div className="al-pagination">
-                                <button
-                                    type="button"
-                                    className="al-pagination-button"
-                                    aria-label="Previous page"
-                                    onClick={() =>
-                                        setPage((p) => Math.max(1, p - 1))
-                                    }
-                                    disabled={page <= 1}
-                                >
-                                    <ChevronLeft size={22} />
-                                </button>
-
-                                <span className="al-page-number">
-                                    Page {page} of {totalPages}
-                                </span>
-
-                                <button
-                                    type="button"
-                                    className="al-pagination-button"
-                                    aria-label="Next page"
-                                    onClick={() =>
-                                        setPage((p) =>
-                                            Math.min(totalPages, p + 1)
-                                        )
-                                    }
-                                    disabled={page >= totalPages}
-                                >
-                                    <ChevronRight size={22} />
-                                </button>
-                            </div>
+                            <Pagination
+                                page={page}
+                                totalPages={totalPages}
+                                totalItems={totalLogs}
+                                onPageChange={setPage}
+                            />
                         )}
                 </section>
 

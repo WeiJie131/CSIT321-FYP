@@ -11,6 +11,7 @@ import {
 
 import Header from "../../components/Header";
 import Sidebar from "../../components/Sidebar";
+import Pagination from "../../components/Pagination";
 
 import {
     getPlatformManagerStorycards,
@@ -27,6 +28,8 @@ const categories = [
     { value: "architecture", label: "Architecture" }
 ];
 
+const PAGE_SIZE = 10;
+
 export default function ManageStorycards() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
@@ -38,6 +41,9 @@ export default function ManageStorycards() {
     );
     const [status, setStatus] = useState(searchParams.get("status") || "all");
     const [storycards, setStorycards] = useState([]);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalStorycards, setTotalStorycards] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
@@ -58,12 +64,24 @@ export default function ManageStorycards() {
                     search: search.trim(),
                     category,
                     status,
-                    page: 1,
-                    limit: 50,
+                    page,
+                    limit: PAGE_SIZE,
                     signal: controller.signal
                 });
 
                 if (!active) return;
+                const nextTotalPages = Math.max(
+                    1,
+                    result.pagination?.totalPages || 1
+                );
+                setTotalPages(nextTotalPages);
+                setTotalStorycards(result.pagination?.totalStorycards || 0);
+
+                if (page > nextTotalPages) {
+                    setPage(nextTotalPages);
+                    return;
+                }
+
                 setStorycards(result.storycards || []);
             } catch (err) {
                 if (!active || err.name === "AbortError") return;
@@ -78,7 +96,7 @@ export default function ManageStorycards() {
             clearTimeout(timer);
             controller.abort();
         };
-    }, [search, category, status, refreshKey]);
+    }, [search, category, status, page, refreshKey]);
 
     async function handleToggleStatus(card) {
         const nextStatus =
@@ -159,14 +177,20 @@ export default function ManageStorycards() {
                                 aria-label="Search storycards"
                                 value={search}
                                 maxLength={200}
-                                onChange={(e) => setSearch(e.target.value)}
+                                onChange={(e) => {
+                                    setSearch(e.target.value);
+                                    setPage(1);
+                                }}
                             />
                         </div>
 
                         <select
                             aria-label="Filter by status"
                             value={status}
-                            onChange={(e) => setStatus(e.target.value)}
+                            onChange={(e) => {
+                                setStatus(e.target.value);
+                                setPage(1);
+                            }}
                             style={{
                                 padding: "8px 10px",
                                 borderRadius: "9px",
@@ -193,7 +217,10 @@ export default function ManageStorycards() {
                                         ? "admin-category-active"
                                         : ""
                                 }`}
-                                onClick={() => setCategory(item.value)}
+                                onClick={() => {
+                                    setCategory(item.value);
+                                    setPage(1);
+                                }}
                             >
                                 {item.label}
                             </button>
@@ -253,6 +280,15 @@ export default function ManageStorycards() {
                             ))
                         )}
                     </div>
+
+                    {!loading && !error && totalStorycards > 0 && (
+                        <Pagination
+                            page={page}
+                            totalPages={totalPages}
+                            totalItems={totalStorycards}
+                            onPageChange={setPage}
+                        />
+                    )}
                 </section>
             </main>
         </div>

@@ -340,7 +340,7 @@ export default function PlatformManagerDashboard() {
                             <h3>View Activity Logs</h3>
 
                             <p>
-                                Activity of all users & plant enthusiasts
+                                Storycard approvals, rejections & reviewed feedback
                             </p>
 
                             <ArrowRight

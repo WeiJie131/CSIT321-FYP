@@ -1,7 +1,12 @@
-require("dotenv").config();
-
 const path = require("path");
 const fs = require("fs");
+const backendEnvPath = path.resolve(__dirname, ".env");
+if (fs.existsSync(backendEnvPath)) {
+    require("dotenv").config({ path: backendEnvPath });
+} else {
+    require("dotenv").config();
+}
+
 const express = require("express");
 const cors = require("cors");
 const supabase = require("./config/supabase");
@@ -14,8 +19,10 @@ const contributionRoutes = require("./routes/contributionRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
 const favouriteRoutes = require("./routes/favouriteRoutes");
 const historyRoutes = require("./routes/historyRoutes");
-const mlRoutes = require("./routes/mlRoutes");
-const mockAuthRoutes = require("./routes/mockAuthRoutes");
+const mlRoutesPath = path.resolve(__dirname, "routes/mlRoutes.js");
+const mockAuthRoutesPath = path.resolve(__dirname, "routes/mockAuthRoutes.js");
+const mlRoutes = fs.existsSync(mlRoutesPath) ? require("./routes/mlRoutes") : null;
+const mockAuthRoutes = fs.existsSync(mockAuthRoutesPath) ? require("./routes/mockAuthRoutes") : null;
 
 const app = express();
 
@@ -49,7 +56,9 @@ app.use(express.json());
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
-app.use("/api/mock-auth", mockAuthRoutes);
+if (mockAuthRoutes) {
+    app.use("/api/mock-auth", mockAuthRoutes);
+}
 
 // User Admin routes
 app.use("/api/admin", adminRoutes);
@@ -73,7 +82,9 @@ app.use("/api/favourites", favouriteRoutes);
 app.use("/api/history", historyRoutes);
 
 // Image recognition routes
-app.use("/api/ml", mlRoutes);
+if (mlRoutes) {
+    app.use("/api/ml", mlRoutes);
+}
 
 // Health check
 app.get("/api/health", async (req, res) => {

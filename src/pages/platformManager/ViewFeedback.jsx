@@ -4,6 +4,7 @@ import { ArrowLeft, MessageSquareText, RefreshCw } from "lucide-react";
 
 import Header from "../../components/Header";
 import Sidebar from "../../components/Sidebar";
+import Pagination from "../../components/Pagination";
 
 import {
     getPlatformManagerFeedback,
@@ -26,6 +27,8 @@ const roleTabs = [
     { value: "plant_enthusiast", label: "Plant Enthusiasts" }
 ];
 
+const PAGE_SIZE = 10;
+
 export default function ViewFeedback() {
     const navigate = useNavigate();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -40,6 +43,9 @@ export default function ViewFeedback() {
         users: 0,
         enthusiasts: 0
     });
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalFeedback, setTotalFeedback] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [busyId, setBusyId] = useState(null);
@@ -57,11 +63,21 @@ export default function ViewFeedback() {
                 const result = await getPlatformManagerFeedback({
                     status,
                     role,
+                    page,
+                    limit: PAGE_SIZE,
                     signal: controller.signal
                 });
 
                 if (!active) return;
-                setFeedbackList(result.feedback || []);
+                const nextTotalPages = Math.max(
+                    1,
+                    result.pagination?.totalPages || 1
+                );
+                setTotalPages(nextTotalPages);
+                setTotalFeedback(
+                    result.pagination?.totalFeedback ??
+                        (result.feedback || []).length
+                );
                 setCounts(
                     result.counts || {
                         all: 0,
@@ -71,6 +87,13 @@ export default function ViewFeedback() {
                         enthusiasts: 0
                     }
                 );
+
+                if (page > nextTotalPages) {
+                    setPage(nextTotalPages);
+                    return;
+                }
+
+                setFeedbackList(result.feedback || []);
             } catch (err) {
                 if (!active || err.name === "AbortError") return;
                 setError(err.message || "Unable to load feedback.");
@@ -85,7 +108,7 @@ export default function ViewFeedback() {
             active = false;
             controller.abort();
         };
-    }, [status, role, refreshKey]);
+    }, [status, role, page, refreshKey]);
 
     async function handleMarkReviewed(id) {
         setBusyId(id);
@@ -147,7 +170,10 @@ export default function ViewFeedback() {
                             className={`admin-category-tab ${
                                 role === tab.value ? "admin-category-active" : ""
                             }`}
-                            onClick={() => setRole(tab.value)}
+                            onClick={() => {
+                                setRole(tab.value);
+                                setPage(1);
+                            }}
                         >
                             {tab.label}
                             {tab.value === "user" ? ` (${counts.users ?? 0})` : ""}
@@ -166,7 +192,10 @@ export default function ViewFeedback() {
                             className={`admin-category-tab ${
                                 status === tab.value ? "admin-category-active" : ""
                             }`}
-                            onClick={() => setStatus(tab.value)}
+                            onClick={() => {
+                                setStatus(tab.value);
+                                setPage(1);
+                            }}
                         >
                             {tab.label}
                             {tab.value === "new" ? ` (${counts.new ?? 0})` : ""}
@@ -254,6 +283,16 @@ export default function ViewFeedback() {
                             </article>
                         ))}
                     </div>
+                )}
+
+                {!loading && totalFeedback > 0 && (
+                    <Pagination
+                        variant="dark"
+                        page={page}
+                        totalPages={totalPages}
+                        totalItems={totalFeedback}
+                        onPageChange={setPage}
+                    />
                 )}
             </main>
         </div>

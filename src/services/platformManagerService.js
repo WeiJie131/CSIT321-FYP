@@ -79,12 +79,16 @@ export function getPlatformManagerContributions({
     status = "pending",
     actionType = "all",
     search = "",
+    page = 1,
+    limit = 10,
     signal
 } = {}) {
     const params = new URLSearchParams({
         status,
         actionType,
-        search
+        search,
+        page: String(page),
+        limit: String(limit)
     });
 
     return platformManagerRequest(`/contributions?${params.toString()}`, { signal });
@@ -111,9 +115,16 @@ export function rejectContribution(contributionId, reason = "") {
 export function getPlatformManagerFeedback({
     status = "all",
     role = "all",
+    page = 1,
+    limit = 10,
     signal
 } = {}) {
-    const params = new URLSearchParams({ status, role });
+    const params = new URLSearchParams({
+        status,
+        role,
+        page: String(page),
+        limit: String(limit)
+    });
     return platformManagerRequest(`/feedback?${params.toString()}`, { signal });
 }
 
