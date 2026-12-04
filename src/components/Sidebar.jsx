@@ -9,6 +9,7 @@ function Sidebar({ isOpen, onClose }) {
         user,
         profile,
         isUserAdmin,
+        isPlatformManager,
         isPlantEnthusiast,
         logout
     } = useAuth();
@@ -63,7 +64,7 @@ function Sidebar({ isOpen, onClose }) {
                         </p>
                     )}
 
-                    {!isUserAdmin && (
+                    {!isUserAdmin && !isPlatformManager && (
                         <>
 
                             <Link to="/" onClick={onClose}>

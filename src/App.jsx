@@ -24,6 +24,14 @@ import EnthusiastApplications from "./pages/admin/EnthusiastApplications";
 import ManageUserAccounts from "./pages/admin/ManageUserAccounts";
 import ActivityLogs from "./pages/admin/ActivityLogs";
 
+// Platform Manager imports
+import PlatformManagerRoute from "./components/PlatformManagerRoute";
+import PlatformManagerDashboard from "./pages/platformManager/PlatformManagerDashboard";
+import ReviewContributions from "./pages/platformManager/ReviewContributions";
+import ManageStorycards from "./pages/platformManager/ManageStorycards";
+import ViewFeedback from "./pages/platformManager/ViewFeedback";
+import PlatformActivityLogs from "./pages/platformManager/PlatformActivityLogs";
+
 import EnthusiastRoute from "./components/EnthusiastRoute";
 import SuggestEdit from "./pages/enthusiast/SuggestEdit";
 import Contributions from "./pages/enthusiast/Contributions";
@@ -203,6 +211,53 @@ function App() {
                             <AdminRoute>
                                 <ActivityLogs />
                             </AdminRoute>
+                        }
+                    />
+
+                    {/* Platform Manager pages */}
+
+                    <Route
+                        path="/platform-manager"
+                        element={
+                            <PlatformManagerRoute>
+                                <PlatformManagerDashboard />
+                            </PlatformManagerRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/platform-manager/contributions"
+                        element={
+                            <PlatformManagerRoute>
+                                <ReviewContributions />
+                            </PlatformManagerRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/platform-manager/storycards"
+                        element={
+                            <PlatformManagerRoute>
+                                <ManageStorycards />
+                            </PlatformManagerRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/platform-manager/feedback"
+                        element={
+                            <PlatformManagerRoute>
+                                <ViewFeedback />
+                            </PlatformManagerRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/platform-manager/activity-logs"
+                        element={
+                            <PlatformManagerRoute>
+                                <PlatformActivityLogs />
+                            </PlatformManagerRoute>
                         }
                     />
 
