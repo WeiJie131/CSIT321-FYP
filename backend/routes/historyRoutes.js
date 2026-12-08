@@ -7,7 +7,7 @@ const router = express.Router();
 // The frontend shrinks photos to small JPEG thumbnails before sending,
 // so this stays well under Express's default 100 KB request limit.
 const MAX_IMAGE_LENGTH = 90000;
-const HISTORY_LIMIT = 100;
+const HISTORY_LIMIT = 5;
 
 
 // List the logged-in user's recognition history (newest first)
