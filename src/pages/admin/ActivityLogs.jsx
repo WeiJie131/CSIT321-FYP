@@ -1,4 +1,4 @@
-
+import BackButton from "../../components/BackButton";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -377,12 +377,11 @@ function ActivityLogCard({ log }) {
 
 export default function ActivityLogs() {
 
-    const navigate = useNavigate();
 
 
-    
+
     // Activity records
-    
+
 
     const [logs, setLogs] = useState([]);
 
@@ -393,9 +392,9 @@ export default function ActivityLogs() {
         useState("");
 
 
-    
+
     // Administrator filter options
-    
+
 
     const [admins, setAdmins] = useState([]);
 
@@ -406,9 +405,9 @@ export default function ActivityLogs() {
         useState("");
 
 
-    
+
     // Search and filters
-    
+
 
     const [search, setSearch] = useState("");
 
@@ -428,9 +427,9 @@ export default function ActivityLogs() {
         useState(false);
 
 
-    
+
     // Pagination
-    
+
 
     const [page, setPage] = useState(1);
 
@@ -441,17 +440,17 @@ export default function ActivityLogs() {
         useState(0);
 
 
-    
+
     // Refresh control
-    
+
 
     const [refreshKey, setRefreshKey] =
         useState(0);
 
 
-    
+
     // Filter validation
-    
+
 
     const invalidDateRange = Boolean(
 
@@ -480,9 +479,9 @@ export default function ActivityLogs() {
         Number(Boolean(endDate));
 
 
-    
+
     // Retrieve activity logs
-    
+
 
     useEffect(() => {
 
@@ -659,9 +658,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Retrieve administrator filter options
-    
+
 
     useEffect(() => {
 
@@ -749,9 +748,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Search handler
-    
+
 
     function handleSearchChange(event) {
 
@@ -763,9 +762,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Activity tab handler
-    
+
 
     function handleActivityChange(value) {
 
@@ -777,9 +776,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Administrator filter handler
-    
+
 
     function handlePerformedByChange(event) {
 
@@ -791,9 +790,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Date filter handlers
-    
+
 
     function handleStartDateChange(event) {
 
@@ -814,9 +813,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Clear all filters
-    
+
 
     function clearFilters() {
 
@@ -836,9 +835,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Refresh activity logs
-    
+
 
     function refreshData() {
 
@@ -848,9 +847,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Pagination handlers
-    
+
 
     function goToPreviousPage() {
 
@@ -878,9 +877,9 @@ export default function ActivityLogs() {
 
 
 
-    
+
     // Render Activity Logs Page
-    
+
 
     return (
 
@@ -895,16 +894,10 @@ export default function ActivityLogs() {
 
                 <header className="al-page-header">
 
-                    <button
-                        type="button"
-                        className="al-back-button"
-                        aria-label="Back to Admin Dashboard"
-                        onClick={() => navigate("/admin")}
-                    >
-
-                        <ArrowLeft size={23} />
-
-                    </button>
+                    <BackButton
+                        to="/admin"
+                        label="Back to Dashboard"
+                    />
 
 
                     <div className="al-page-heading">
@@ -1010,11 +1003,10 @@ export default function ActivityLogs() {
                         <button
                             type="button"
                             className={
-                                `al-filter-button ${
-                                    showFilters ||
+                                `al-filter-button ${showFilters ||
                                     advancedFilterCount > 0
-                                        ? "al-filter-active"
-                                        : ""
+                                    ? "al-filter-active"
+                                    : ""
                                 }`
                             }
                             aria-expanded={showFilters}
@@ -1300,10 +1292,9 @@ export default function ActivityLogs() {
                                 type="button"
 
                                 className={
-                                    `al-activity-tab ${
-                                        activity === type.value
-                                            ? "al-tab-active"
-                                            : ""
+                                    `al-activity-tab ${activity === type.value
+                                        ? "al-tab-active"
+                                        : ""
                                     }`
                                 }
 
@@ -1347,10 +1338,9 @@ export default function ActivityLogs() {
 
                                 ? "Loading activities..."
 
-                                : `${totalLogs} ${
-                                    totalLogs === 1
-                                        ? "activity record"
-                                        : "activity records"
+                                : `${totalLogs} ${totalLogs === 1
+                                    ? "activity record"
+                                    : "activity records"
                                 }`
 
                             }
@@ -1459,39 +1449,39 @@ export default function ActivityLogs() {
                         !logsLoading &&
                         logsError && (
 
-                        <div
+                            <div
 
-                            className="al-state al-error-state"
+                                className="al-state al-error-state"
 
-                            role="alert"
-
-                        >
-
-                            <AlertCircle size={35} />
-
-                            <h3>Unable to load activity logs</h3>
-
-                            <p>{logsError}</p>
-
-                            <button
-
-                                type="button"
-
-                                className="al-state-button"
-
-                                onClick={refreshData}
+                                role="alert"
 
                             >
 
-                                <RefreshCw size={16} />
+                                <AlertCircle size={35} />
 
-                                Try Again
+                                <h3>Unable to load activity logs</h3>
 
-                            </button>
+                                <p>{logsError}</p>
 
-                        </div>
+                                <button
 
-                    )}
+                                    type="button"
+
+                                    className="al-state-button"
+
+                                    onClick={refreshData}
+
+                                >
+
+                                    <RefreshCw size={16} />
+
+                                    Try Again
+
+                                </button>
+
+                            </div>
+
+                        )}
 
 
 
@@ -1504,46 +1494,46 @@ export default function ActivityLogs() {
                         !logsError &&
                         logs.length === 0 && (
 
-                        <div className="al-state al-empty-state">
+                            <div className="al-state al-empty-state">
 
-                            <History size={43} />
+                                <History size={43} />
 
-                            <h3>No activity records found</h3>
+                                <h3>No activity records found</h3>
 
-                            <p>
+                                <p>
 
-                                {hasActiveFilters
+                                    {hasActiveFilters
 
-                                    ? "Try changing your search or filters."
+                                        ? "Try changing your search or filters."
 
-                                    : "Recorded account activities will appear here."
+                                        : "Recorded account activities will appear here."
 
-                                }
+                                    }
 
-                            </p>
+                                </p>
 
 
-                            {hasActiveFilters && (
+                                {hasActiveFilters && (
 
-                                <button
+                                    <button
 
-                                    type="button"
+                                        type="button"
 
-                                    className="al-state-button"
+                                        className="al-state-button"
 
-                                    onClick={clearFilters}
+                                        onClick={clearFilters}
 
-                                >
+                                    >
 
-                                    Clear Filters
+                                        Clear Filters
 
-                                </button>
+                                    </button>
 
-                            )}
+                                )}
 
-                        </div>
+                            </div>
 
-                    )}
+                        )}
 
 
 
@@ -1556,23 +1546,23 @@ export default function ActivityLogs() {
                         !logsError &&
                         logs.length > 0 && (
 
-                        <div className="al-log-list">
+                            <div className="al-log-list">
 
-                            {logs.map(log => (
+                                {logs.map(log => (
 
-                                <ActivityLogCard
+                                    <ActivityLogCard
 
-                                    key={log.log_id}
+                                        key={log.log_id}
 
-                                    log={log}
+                                        log={log}
 
-                                />
+                                    />
 
-                            ))}
+                                ))}
 
-                        </div>
+                            </div>
 
-                    )}
+                        )}
 
 
 
@@ -1585,55 +1575,55 @@ export default function ActivityLogs() {
                         !logsError &&
                         totalLogs > 0 && (
 
-                        <div className="al-pagination">
+                            <div className="al-pagination">
 
-                            <button
+                                <button
 
-                                type="button"
+                                    type="button"
 
-                                className="al-pagination-button"
+                                    className="al-pagination-button"
 
-                                aria-label="Previous page"
+                                    aria-label="Previous page"
 
-                                onClick={goToPreviousPage}
+                                    onClick={goToPreviousPage}
 
-                                disabled={page <= 1}
+                                    disabled={page <= 1}
 
-                            >
+                                >
 
-                                <ChevronLeft size={22} />
+                                    <ChevronLeft size={22} />
 
-                            </button>
-
-
-                            <span className="al-page-number">
-
-                                Page {page} of {totalPages}
-
-                            </span>
+                                </button>
 
 
-                            <button
+                                <span className="al-page-number">
 
-                                type="button"
+                                    Page {page} of {totalPages}
 
-                                className="al-pagination-button"
+                                </span>
 
-                                aria-label="Next page"
 
-                                onClick={goToNextPage}
+                                <button
 
-                                disabled={page >= totalPages}
+                                    type="button"
 
-                            >
+                                    className="al-pagination-button"
 
-                                <ChevronRight size={22} />
+                                    aria-label="Next page"
 
-                            </button>
+                                    onClick={goToNextPage}
 
-                        </div>
+                                    disabled={page >= totalPages}
 
-                    )}
+                                >
+
+                                    <ChevronRight size={22} />
+
+                                </button>
+
+                            </div>
+
+                        )}
 
                 </section>
 

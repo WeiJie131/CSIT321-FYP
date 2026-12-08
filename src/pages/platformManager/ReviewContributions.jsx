@@ -5,6 +5,7 @@ import { ArrowLeft, RefreshCw, FilePenLine } from "lucide-react";
 import Header from "../../components/Header";
 import Sidebar from "../../components/Sidebar";
 import Pagination from "../../components/Pagination";
+import BackButton from "../../components/BackButton";
 
 import {
     approveContribution,
@@ -31,7 +32,7 @@ const actionFilters = [
 const PAGE_SIZE = 10;
 
 export default function ReviewContributions() {
-    const navigate = useNavigate();
+
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     const [status, setStatus] = useState("pending");
@@ -74,7 +75,7 @@ export default function ReviewContributions() {
                 setTotalPages(nextTotalPages);
                 setTotalContributions(
                     result.pagination?.totalContributions ??
-                        (result.contributions || []).length
+                    (result.contributions || []).length
                 );
                 setCounts(result.counts || { pending: 0, approved: 0, rejected: 0 });
 
@@ -149,15 +150,10 @@ export default function ReviewContributions() {
 
             <main className="admin-dashboard-content">
                 <div className="pm-subpage-header">
-                    <button
-                        type="button"
-                        className="pm-back-button"
-                        onClick={() => navigate("/platform-manager")}
-                    >
-                        <ArrowLeft size={20} />
-                        <span>PM Dashboard</span>
-                    </button>
-
+                    <BackButton
+                        to="/platform-manager"
+                        label="Back to Dashboard"
+                    />
                     <button
                         type="button"
                         className="admin-refresh-button"
@@ -184,9 +180,8 @@ export default function ReviewContributions() {
                         <button
                             key={tab.value}
                             type="button"
-                            className={`admin-category-tab ${
-                                status === tab.value ? "admin-category-active" : ""
-                            }`}
+                            className={`admin-category-tab ${status === tab.value ? "admin-category-active" : ""
+                                }`}
                             onClick={() => {
                                 setStatus(tab.value);
                                 setPage(1);
@@ -205,9 +200,8 @@ export default function ReviewContributions() {
                         <button
                             key={filter.value}
                             type="button"
-                            className={`admin-category-tab ${
-                                actionType === filter.value ? "admin-category-active" : ""
-                            }`}
+                            className={`admin-category-tab ${actionType === filter.value ? "admin-category-active" : ""
+                                }`}
                             onClick={() => {
                                 setActionType(filter.value);
                                 setPage(1);
@@ -274,13 +268,12 @@ export default function ReviewContributions() {
                                         </div>
 
                                         <span
-                                            className={`admin-status-badge ${
-                                                item.status === "approved"
+                                            className={`admin-status-badge ${item.status === "approved"
                                                     ? "admin-status-active"
                                                     : item.status === "rejected"
                                                         ? "admin-status-rejected"
                                                         : "admin-status-pending"
-                                            }`}
+                                                }`}
                                         >
                                             {item.status}
                                         </span>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
     ArrowLeft,
     BookOpen,
@@ -12,7 +12,7 @@ import {
 import Header from "../../components/Header";
 import Sidebar from "../../components/Sidebar";
 import Pagination from "../../components/Pagination";
-
+import BackButton from "../../components/BackButton";
 import {
     getPlatformManagerStorycards,
     updateStorycardStatus
@@ -31,7 +31,7 @@ const categories = [
 const PAGE_SIZE = 10;
 
 export default function ManageStorycards() {
-    const navigate = useNavigate();
+    
     const [searchParams] = useSearchParams();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -127,15 +127,10 @@ export default function ManageStorycards() {
 
             <main className="admin-dashboard-content">
                 <div className="pm-subpage-header">
-                    <button
-                        type="button"
-                        className="pm-back-button"
-                        onClick={() => navigate("/platform-manager")}
-                    >
-                        <ArrowLeft size={20} />
-                        <span>PM Dashboard</span>
-                    </button>
-
+                    <BackButton
+                        to="/platform-manager"
+                        label="Back to Dashboard"
+                    />
                     <button
                         type="button"
                         className="admin-refresh-button"
@@ -212,11 +207,10 @@ export default function ManageStorycards() {
                             <button
                                 key={item.value}
                                 type="button"
-                                className={`admin-category-tab ${
-                                    category === item.value
+                                className={`admin-category-tab ${category === item.value
                                         ? "admin-category-active"
                                         : ""
-                                }`}
+                                    }`}
                                 onClick={() => {
                                     setCategory(item.value);
                                     setPage(1);

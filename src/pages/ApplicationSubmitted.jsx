@@ -1,5 +1,4 @@
-
-import { Link } from "react-router-dom";
+import BackButton from "../components/BackButton";
 import { CircleCheck } from "lucide-react";
 
 import "../styles/Auth.css";
@@ -10,6 +9,12 @@ function ApplicationSubmitted() {
         <div className="auth-page application-page">
 
             <main className="application-content">
+                <div className="gardenlens-back-row">
+                    <BackButton
+                        to="/login"
+                        label="Back to Login"
+                    />
+                </div>
 
                 <CircleCheck
                     size={55}
@@ -36,12 +41,6 @@ function ApplicationSubmitted() {
                     has been approved.
                 </p>
 
-                <Link
-                    to="/login"
-                    className="auth-submit application-button"
-                >
-                    Back to Login
-                </Link>
 
             </main>
 

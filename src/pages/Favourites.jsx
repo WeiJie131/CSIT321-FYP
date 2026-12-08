@@ -10,6 +10,7 @@ import { getFavourites, removeFavourite } from "../services/favouriteService";
 import { getStorycardImageUrl } from "../services/storycardService";
 
 import "../styles/MemberPages.css";
+import BackButton from "../components/BackButton";
 
 function Favourites() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -66,6 +67,11 @@ function Favourites() {
       />
 
       <main className="member-page-content">
+
+        <div className="gardenlens-back-row">
+          <BackButton />
+        </div>
+
         <h1>Favourites</h1>
 
         <p className="member-page-subtitle">

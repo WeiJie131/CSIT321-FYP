@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { CheckCircle2, MessageSquareText } from "lucide-react";
 
 import Header from "../components/Header";
@@ -9,6 +8,7 @@ import BottomNavbar from "../components/BottomNavbar";
 import { submitFeedback } from "../services/feedbackService";
 
 import "../styles/MemberPages.css";
+import BackButton from "../components/BackButton";
 
 const MAX_LENGTH = 2000;
 
@@ -52,6 +52,11 @@ function Feedback() {
       />
 
       <main className="member-page-content">
+
+        <div className="gardenlens-back-row">
+          <BackButton />
+        </div>
+
         <h1>Feedback Form</h1>
 
         <p className="member-page-subtitle">
@@ -78,9 +83,6 @@ function Feedback() {
                 Submit More Feedback
               </button>
 
-              <Link to="/" className="member-secondary-button">
-                Back to Home
-              </Link>
             </div>
           </div>
         ) : (

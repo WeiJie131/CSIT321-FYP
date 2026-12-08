@@ -1,7 +1,7 @@
-
+import BackButton from "../components/BackButton";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, FileUp } from "lucide-react";
+import { FileUp } from "lucide-react";
 import { API_URL } from "../config/api";
 
 import "../styles/Auth.css";
@@ -237,10 +237,12 @@ function Register() {
 
             <main className="auth-content">
 
-                <Link to="/login" className="auth-back">
-                    <ArrowLeft size={17} />
-                    Back
-                </Link>
+                <div className="gardenlens-back-row">
+                    <BackButton
+                        to="/login"
+                        label="Back to Login"
+                    />
+                </div>
 
                 <form
                     className="auth-form"
@@ -348,7 +350,7 @@ function Register() {
                                     }
                                     onChange={handleChange}
                                     required
-                                />  
+                                />
                                 Tourist
                             </label>
 

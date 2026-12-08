@@ -9,6 +9,7 @@ import BottomNavbar from "../../components/BottomNavbar";
 import { getMyContributions } from "../../services/contributionService";
 
 import "../../styles/enthusiast/Contributions.css";
+import BackButton from "../../components/BackButton";
 
 const filters = ["All", "Pending", "Approved", "Rejected"];
 
@@ -90,6 +91,11 @@ function Contributions() {
       />
 
       <main className="contributions-content">
+
+        <div className="gardenlens-back-row">
+          <BackButton />
+        </div>
+
         <h1>My Contributions</h1>
 
         <p className="contributions-subtitle">

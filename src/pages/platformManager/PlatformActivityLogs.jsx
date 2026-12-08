@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BackButton from "../../components/BackButton";
 
 import {
     ArrowLeft,
@@ -152,7 +153,7 @@ function PlatformActivityLogCard({ log }) {
 }
 
 export default function PlatformActivityLogs() {
-    const navigate = useNavigate();
+   
 
     const [logs, setLogs] = useState([]);
     const [logsLoading, setLogsLoading] = useState(true);
@@ -176,10 +177,10 @@ export default function PlatformActivityLogs() {
 
     const hasActiveFilters = Boolean(
         search.trim() ||
-            role !== "all" ||
-            activity !== "all" ||
-            startDate ||
-            endDate
+        role !== "all" ||
+        activity !== "all" ||
+        startDate ||
+        endDate
     );
 
     const advancedFilterCount =
@@ -278,14 +279,10 @@ export default function PlatformActivityLogs() {
         <main className="al-page">
             <div className="al-content">
                 <header className="al-page-header">
-                    <button
-                        type="button"
-                        className="al-back-button"
-                        aria-label="Back to Platform Manager Dashboard"
-                        onClick={() => navigate("/platform-manager")}
-                    >
-                        <ArrowLeft size={23} />
-                    </button>
+                    <BackButton
+                        to="/platform-manager"
+                        label="Back to Dashboard"
+                    />
 
                     <div className="al-page-heading">
                         <h1>Activity Logs</h1>
@@ -337,11 +334,10 @@ export default function PlatformActivityLogs() {
 
                         <button
                             type="button"
-                            className={`al-filter-button ${
-                                showFilters || advancedFilterCount > 0
+                            className={`al-filter-button ${showFilters || advancedFilterCount > 0
                                     ? "al-filter-active"
                                     : ""
-                            }`}
+                                }`}
                             aria-expanded={showFilters}
                             aria-controls="pm-al-filter-panel"
                             onClick={() => setShowFilters((prev) => !prev)}
@@ -442,11 +438,10 @@ export default function PlatformActivityLogs() {
                             <button
                                 key={type.value}
                                 type="button"
-                                className={`al-activity-tab ${
-                                    activity === type.value
+                                className={`al-activity-tab ${activity === type.value
                                         ? "al-tab-active"
                                         : ""
-                                }`}
+                                    }`}
                                 aria-pressed={activity === type.value}
                                 onClick={() => {
                                     setActivity(type.value);
@@ -462,11 +457,10 @@ export default function PlatformActivityLogs() {
                         <p className="al-results-count" aria-live="polite">
                             {logsLoading
                                 ? "Loading activities..."
-                                : `${totalLogs} ${
-                                      totalLogs === 1
-                                          ? "activity record"
-                                          : "activity records"
-                                  }`}
+                                : `${totalLogs} ${totalLogs === 1
+                                    ? "activity record"
+                                    : "activity records"
+                                }`}
                         </p>
 
                         {hasActiveFilters && (

@@ -1,5 +1,5 @@
 import "../../styles/admin/ManageUserAccounts.css";
-
+import BackButton from "../../components/BackButton";
 import {
     useEffect,
     useRef,
@@ -117,16 +117,15 @@ function formatDate(value) {
 
 export default function ManageUserAccounts() {
 
-    const navigate = useNavigate();
 
     const { user: currentUser } = useAuth();
 
     const [searchParams] = useSearchParams();
 
 
-    
+
     // User accounts
-    
+
 
     const [users, setUsers] = useState([]);
 
@@ -137,9 +136,9 @@ export default function ManageUserAccounts() {
     const [success, setSuccess] = useState("");
 
 
-    
+
     // Search and filters
-    
+
 
     const [search, setSearch] = useState(
         searchParams.get("search") || ""
@@ -169,9 +168,9 @@ export default function ManageUserAccounts() {
         useState(false);
 
 
-    
+
     // Pagination
-    
+
 
     const [page, setPage] = useState(1);
 
@@ -182,17 +181,17 @@ export default function ManageUserAccounts() {
     const [refreshKey, setRefreshKey] = useState(0);
 
 
-    
+
     // Account action menu
-    
+
 
     const [openMenuId, setOpenMenuId] =
         useState(null);
 
 
-    
+
     // Confirmation dialog
-    
+
 
     const dialogRef = useRef(null);
 
@@ -216,9 +215,9 @@ export default function ManageUserAccounts() {
         useState("");
 
 
-    
+
     // Incomplete account deletions
-    
+
 
     const [deletionJobs, setDeletionJobs] =
         useState([]);
@@ -230,9 +229,9 @@ export default function ManageUserAccounts() {
         useState("");
 
 
-    
+
     // Retrieve user accounts
-    
+
 
     useEffect(() => {
 
@@ -332,9 +331,9 @@ export default function ManageUserAccounts() {
     ]);
 
 
-    
+
     // Retrieve incomplete account deletions
-    
+
 
     useEffect(() => {
 
@@ -402,9 +401,9 @@ export default function ManageUserAccounts() {
     }, [refreshKey]);
 
 
-    
+
     // Close action menu when clicking outside
-    
+
 
     useEffect(() => {
 
@@ -439,9 +438,9 @@ export default function ManageUserAccounts() {
     }, []);
 
 
-    
+
     // Refresh page data
-    
+
 
     function refreshData() {
 
@@ -452,9 +451,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Search and filter handlers
-    
+
 
     function handleSearchChange(event) {
 
@@ -497,9 +496,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Check for pending deletion
-    
+
 
     function hasPendingDeletion(userId) {
 
@@ -510,9 +509,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Determine available account actions
-    
+
 
     function getAvailableActions(account) {
 
@@ -563,9 +562,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Open confirmation dialog
-    
+
 
     function openActionDialog(account, action) {
 
@@ -594,9 +593,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Close confirmation dialog
-    
+
 
     function closeActionDialog() {
 
@@ -617,9 +616,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Execute account action
-    
+
 
     async function handleConfirmAction(event) {
 
@@ -779,9 +778,9 @@ export default function ManageUserAccounts() {
     }
 
 
-    
+
     // Confirmation dialog configuration
-    
+
 
     const actionTitles = {
 
@@ -853,9 +852,9 @@ export default function ManageUserAccounts() {
         );
 
 
-    
+
     // Render page
-    
+
 
     return (
 
@@ -867,15 +866,10 @@ export default function ManageUserAccounts() {
                 {/* Page header */}
 
                 <header className="mua-header">
-
-                    <button
-                        type="button"
-                        className="mua-back-button"
-                        onClick={() => navigate("/admin")}
-                        aria-label="Back to Admin Dashboard"
-                    >
-                        <ArrowLeft size={24} />
-                    </button>
+                    <BackButton
+                        to="/admin"
+                        label="Back to Dashboard"
+                    />
 
                     <div className="mua-header-text">
 
@@ -931,98 +925,98 @@ export default function ManageUserAccounts() {
                 {(deletionJobs.length > 0 ||
                     jobsError) && (
 
-                    <section className="mua-deletion-panel">
+                        <section className="mua-deletion-panel">
 
-                        <div className="mua-deletion-heading">
+                            <div className="mua-deletion-heading">
 
-                            <AlertTriangle size={22} />
+                                <AlertTriangle size={22} />
 
-                            <div>
+                                <div>
 
-                                <h2>
-                                    Incomplete Account Deletions
-                                </h2>
+                                    <h2>
+                                        Incomplete Account Deletions
+                                    </h2>
 
-                                <p>
-                                    Resume unfinished deletion
-                                    operations.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                        {jobsError && (
-
-                            <div
-                                className="mua-error-message"
-                                role="alert"
-                            >
-
-                                <p>{jobsError}</p>
-
-                                <button
-                                    type="button"
-                                    onClick={refreshData}
-                                >
-                                    Try Again
-                                </button>
-
-                            </div>
-
-                        )}
-
-                        {deletionJobs.map(job => (
-
-                            <article
-                                className="mua-deletion-card"
-                                key={job.deletion_id}
-                            >
-
-                                <div className="mua-deletion-info">
-
-                                    <h3>{job.full_name}</h3>
-
-                                    <p>{job.email}</p>
-
-                                    <span>
-                                        {job.auth_deleted_at
-                                            ? "Account removed — cleanup pending"
-                                            : "Account deletion pending"}
-                                    </span>
+                                    <p>
+                                        Resume unfinished deletion
+                                        operations.
+                                    </p>
 
                                 </div>
 
-                                <button
-                                    type="button"
-                                    className="mua-retry-button"
-                                    disabled={actionLoading}
-                                    onClick={() =>
-                                        openActionDialog(
-                                            {
-                                                id: job.user_id,
-                                                full_name: job.full_name,
-                                                email: job.email,
-                                                role: job.role
-                                            },
-                                            "retry"
-                                        )
-                                    }
+                            </div>
+
+                            {jobsError && (
+
+                                <div
+                                    className="mua-error-message"
+                                    role="alert"
                                 >
 
-                                    <RefreshCw size={16} />
+                                    <p>{jobsError}</p>
 
-                                    Retry Deletion
+                                    <button
+                                        type="button"
+                                        onClick={refreshData}
+                                    >
+                                        Try Again
+                                    </button>
 
-                                </button>
+                                </div>
 
-                            </article>
+                            )}
 
-                        ))}
+                            {deletionJobs.map(job => (
 
-                    </section>
+                                <article
+                                    className="mua-deletion-card"
+                                    key={job.deletion_id}
+                                >
 
-                )}
+                                    <div className="mua-deletion-info">
+
+                                        <h3>{job.full_name}</h3>
+
+                                        <p>{job.email}</p>
+
+                                        <span>
+                                            {job.auth_deleted_at
+                                                ? "Account removed — cleanup pending"
+                                                : "Account deletion pending"}
+                                        </span>
+
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        className="mua-retry-button"
+                                        disabled={actionLoading}
+                                        onClick={() =>
+                                            openActionDialog(
+                                                {
+                                                    id: job.user_id,
+                                                    full_name: job.full_name,
+                                                    email: job.email,
+                                                    role: job.role
+                                                },
+                                                "retry"
+                                            )
+                                        }
+                                    >
+
+                                        <RefreshCw size={16} />
+
+                                        Retry Deletion
+
+                                    </button>
+
+                                </article>
+
+                            ))}
+
+                        </section>
+
+                    )}
 
 
                 {/* Main user accounts panel */}
@@ -1078,11 +1072,10 @@ export default function ManageUserAccounts() {
                         <button
                             type="button"
                             className={
-                                `mua-filter-button ${
-                                    showFilters ||
+                                `mua-filter-button ${showFilters ||
                                     status !== "all"
-                                        ? "mua-filter-active"
-                                        : ""
+                                    ? "mua-filter-active"
+                                    : ""
                                 }`
                             }
                             onClick={() =>
@@ -1161,10 +1154,9 @@ export default function ManageUserAccounts() {
                                 type="button"
                                 key={item.value}
                                 className={
-                                    `mua-category-tab ${
-                                        category === item.value
-                                            ? "mua-tab-active"
-                                            : ""
+                                    `mua-category-tab ${category === item.value
+                                        ? "mua-tab-active"
+                                        : ""
                                     }`
                                 }
                                 onClick={() =>
@@ -1252,27 +1244,27 @@ export default function ManageUserAccounts() {
                         !error &&
                         users.length === 0 && (
 
-                        <div className="mua-empty-state">
+                            <div className="mua-empty-state">
 
-                            <Users size={38} />
+                                <Users size={38} />
 
-                            <h3>No user accounts found</h3>
+                                <h3>No user accounts found</h3>
 
-                            <p>
-                                Try changing your search
-                                or filter options.
-                            </p>
+                                <p>
+                                    Try changing your search
+                                    or filter options.
+                                </p>
 
-                            <button
-                                type="button"
-                                onClick={clearFilters}
-                            >
-                                Clear Filters
-                            </button>
+                                <button
+                                    type="button"
+                                    onClick={clearFilters}
+                                >
+                                    Clear Filters
+                                </button>
 
-                        </div>
+                            </div>
 
-                    )}
+                        )}
 
 
                     {/* User account cards */}
@@ -1458,7 +1450,7 @@ export default function ManageUserAccounts() {
                                                     account.category
                                                 ] ||
                                                     CATEGORY_LABELS[
-                                                        account.role
+                                                    account.role
                                                     ] ||
                                                     "Unknown"}
 
@@ -1466,10 +1458,9 @@ export default function ManageUserAccounts() {
 
                                             <span
                                                 className={
-                                                    `mua-status-badge ${
-                                                        deletionPending
-                                                            ? "mua-status-deleting"
-                                                            : `mua-status-${account.account_status}`
+                                                    `mua-status-badge ${deletionPending
+                                                        ? "mua-status-deleting"
+                                                        : `mua-status-${account.account_status}`
                                                     }`
                                                 }
                                             >
@@ -1477,7 +1468,7 @@ export default function ManageUserAccounts() {
                                                 {deletionPending
                                                     ? "Deletion Pending"
                                                     : STATUS_LABELS[
-                                                        account.account_status
+                                                    account.account_status
                                                     ] || "Unknown"}
 
                                             </span>
@@ -1528,50 +1519,50 @@ export default function ManageUserAccounts() {
                         !error &&
                         totalUsers > 0 && (
 
-                        <div className="mua-pagination">
+                            <div className="mua-pagination">
 
-                            <button
-                                type="button"
-                                disabled={page <= 1}
-                                onClick={() =>
-                                    setPage(previous =>
-                                        Math.max(1, previous - 1)
-                                    )
-                                }
-                                aria-label="Previous page"
-                            >
-
-                                <ChevronLeft size={20} />
-
-                            </button>
-
-                            <span>
-
-                                Page {page} of {totalPages}
-
-                            </span>
-
-                            <button
-                                type="button"
-                                disabled={page >= totalPages}
-                                onClick={() =>
-                                    setPage(previous =>
-                                        Math.min(
-                                            totalPages,
-                                            previous + 1
+                                <button
+                                    type="button"
+                                    disabled={page <= 1}
+                                    onClick={() =>
+                                        setPage(previous =>
+                                            Math.max(1, previous - 1)
                                         )
-                                    )
-                                }
-                                aria-label="Next page"
-                            >
+                                    }
+                                    aria-label="Previous page"
+                                >
 
-                                <ChevronRight size={20} />
+                                    <ChevronLeft size={20} />
 
-                            </button>
+                                </button>
 
-                        </div>
+                                <span>
 
-                    )}
+                                    Page {page} of {totalPages}
+
+                                </span>
+
+                                <button
+                                    type="button"
+                                    disabled={page >= totalPages}
+                                    onClick={() =>
+                                        setPage(previous =>
+                                            Math.min(
+                                                totalPages,
+                                                previous + 1
+                                            )
+                                        )
+                                    }
+                                    aria-label="Next page"
+                                >
+
+                                    <ChevronRight size={20} />
+
+                                </button>
+
+                            </div>
+
+                        )}
 
                 </section>
 
@@ -1604,10 +1595,9 @@ export default function ManageUserAccounts() {
 
                             <div
                                 className={
-                                    `mua-dialog-icon ${
-                                        selectedAction === "unsuspend"
-                                            ? "mua-dialog-icon-success"
-                                            : "mua-dialog-icon-warning"
+                                    `mua-dialog-icon ${selectedAction === "unsuspend"
+                                        ? "mua-dialog-icon-success"
+                                        : "mua-dialog-icon-warning"
                                     }`
                                 }
                             >

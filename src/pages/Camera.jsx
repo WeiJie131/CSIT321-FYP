@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ImagePlus, Camera as CameraIcon } from "lucide-react";
+import { ImagePlus, Camera as CameraIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ML_API_URL } from "../config/api";
 import ImageCropper from "../components/ImageCropper";
 import StorycardSheet from "../components/StorycardSheet";
 import { useAuth } from "../context/AuthContext";
 import { createThumbnail, saveToHistory } from "../services/historyService";
+import BackButton from "../components/BackButton";
 
 import "../styles/Camera.css";
 
@@ -199,10 +200,6 @@ function Camera() {
     reader.readAsDataURL(file);
   }
 
-  function goBack() {
-    stopCamera();
-    navigate("/");
-  }
 
   async function recogniseImage() {
     if (!capturedImage) return;
@@ -290,8 +287,8 @@ function Camera() {
   const bestPrediction =
     predictions.length > 0
       ? predictions.reduce((best, current) =>
-          current.confidence > best.confidence ? current : best,
-        )
+        current.confidence > best.confidence ? current : best,
+      )
       : null;
   const displayNames = {
     "Z1.1_Tanglin_Gate": "Tanglin Gate",
@@ -306,14 +303,11 @@ function Camera() {
     <div className="camera-page">
       {/* Top navigation bar */}
       <header className="camera-header">
-        <button
-          type="button"
-          className="camera-back-button"
-          onClick={goBack}
-          aria-label="Return to homepage"
-        >
-          <ArrowLeft size={28} />
-        </button>
+        <BackButton
+          to="/"
+          label="Back to Home"
+          onClick={stopCamera}
+        />
       </header>
 
       {/* Camera preview */}
