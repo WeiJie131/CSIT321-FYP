@@ -68,7 +68,7 @@ function RecognitionHistory() {
         <h1>Recognition History</h1>
 
         <p className="member-page-subtitle">
-          Photos you've taken and what GardenLens recognised.
+          View your 5 most recent image recognitions.
         </p>
 
         {loading && <p>Loading history...</p>}
