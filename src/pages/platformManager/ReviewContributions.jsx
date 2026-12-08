@@ -25,7 +25,6 @@ const statusTabs = [
 
 const actionFilters = [
     { value: "all", label: "All Types" },
-    { value: "add", label: "New Storycard" },
     { value: "edit", label: "Storycard Edit" }
 ];
 
@@ -169,10 +168,10 @@ export default function ReviewContributions() {
                 </div>
 
                 <h1 className="pm-subpage-title">
-                    Approve Storycard Additions & Changes
+                    Review Storycard Contributions
                 </h1>
                 <p className="pm-subpage-subtitle">
-                    Review new storycards and suggested edits submitted by Plant Enthusiasts.
+                    Review suggested storycard edits submitted by Plant Enthusiasts.
                 </p>
 
                 <div className="admin-category-tabs" style={{ marginBottom: "8px" }}>
@@ -237,7 +236,7 @@ export default function ReviewContributions() {
                             <FilePenLine size={32} />
                             <h3>No {status} submissions</h3>
                             <p>
-                                Storycard additions and edit suggestions will appear here.
+                                Storycard edit suggestions will appear here.
                             </p>
                         </div>
                     </div>
@@ -269,10 +268,10 @@ export default function ReviewContributions() {
 
                                         <span
                                             className={`admin-status-badge ${item.status === "approved"
-                                                    ? "admin-status-active"
-                                                    : item.status === "rejected"
-                                                        ? "admin-status-rejected"
-                                                        : "admin-status-pending"
+                                                ? "admin-status-active"
+                                                : item.status === "rejected"
+                                                    ? "admin-status-rejected"
+                                                    : "admin-status-pending"
                                                 }`}
                                         >
                                             {item.status}

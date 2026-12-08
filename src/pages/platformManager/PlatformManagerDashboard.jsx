@@ -211,8 +211,8 @@ export default function PlatformManagerDashboard() {
                     </h1>
 
                     <p className="admin-welcome-description">
-                        Approve storycard additions and changes, review user and
-                        plant enthusiast feedback, and monitor activity logs.
+                        Review storycard contributions, manage storycards,
+                        review user feedback, and monitor activity logs.
                     </p>
                 </section>
 
@@ -248,7 +248,7 @@ export default function PlatformManagerDashboard() {
                             </div>
 
                             <h3>
-                                Approve Storycard Additions & Changes
+                                Review Storycard Contributions
                             </h3>
 
                             <p>
@@ -258,7 +258,7 @@ export default function PlatformManagerDashboard() {
                                         ? "Count unavailable"
                                         : pendingContributions === 0
                                             ? "No pending requests"
-                                            : "Review new cards & edits"}
+                                            : "Review suggested storycard edits"}
                             </p>
 
                             <ArrowRight
@@ -385,9 +385,8 @@ export default function PlatformManagerDashboard() {
 
                         <button
                             type="button"
-                            className={`admin-filter-button ${
-                                status !== "all" ? "admin-filter-active" : ""
-                            }`}
+                            className={`admin-filter-button ${status !== "all" ? "admin-filter-active" : ""
+                                }`}
                             aria-expanded={showFilters}
                             onClick={() =>
                                 setShowFilters((previous) => !previous)
@@ -436,11 +435,10 @@ export default function PlatformManagerDashboard() {
                             <button
                                 key={item.value}
                                 type="button"
-                                className={`admin-category-tab ${
-                                    category === item.value
-                                        ? "admin-category-active"
-                                        : ""
-                                }`}
+                                className={`admin-category-tab ${category === item.value
+                                    ? "admin-category-active"
+                                    : ""
+                                    }`}
                                 aria-pressed={category === item.value}
                                 onClick={() => setCategory(item.value)}
                             >
@@ -518,11 +516,10 @@ export default function PlatformManagerDashboard() {
                                     </div>
 
                                     <span
-                                        className={`admin-status-badge ${
-                                            card.publication_status === "published"
-                                                ? "admin-status-active"
-                                                : "admin-status-pending"
-                                        }`}
+                                        className={`admin-status-badge ${card.publication_status === "published"
+                                            ? "admin-status-active"
+                                            : "admin-status-pending"
+                                            }`}
                                     >
                                         {statusLabels[card.publication_status] ||
                                             card.publication_status}
