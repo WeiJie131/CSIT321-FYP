@@ -9,6 +9,7 @@ import BottomNavbar from "../components/BottomNavbar";
 import { getHistory } from "../services/historyService";
 
 import "../styles/MemberPages.css";
+import BackButton from "../components/BackButton";
 
 // e.g. "3 Dec 2026, 12:47 pm"
 function formatDateTime(value) {
@@ -59,6 +60,11 @@ function RecognitionHistory() {
       />
 
       <main className="member-page-content">
+
+        <div className="gardenlens-back-row">
+          <BackButton />
+        </div>
+
         <h1>Recognition History</h1>
 
         <p className="member-page-subtitle">

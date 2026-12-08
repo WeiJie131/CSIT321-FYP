@@ -1,4 +1,4 @@
-
+import BackButton from "../../components/BackButton";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -79,7 +79,7 @@ function formatLabel(value) {
 
 export default function EnthusiastApplications() {
 
-    const navigate = useNavigate();
+
 
     const [applications, setApplications] = useState([]);
 
@@ -124,9 +124,9 @@ export default function EnthusiastApplications() {
     const reviewDialogRef = useRef(null);
 
 
-    
+
     // Retrieve applications
-    
+
 
     useEffect(() => {
 
@@ -249,9 +249,9 @@ export default function EnthusiastApplications() {
     }, [reviewModal]);
 
 
-    
+
     // Search and filtering
-    
+
 
     function handleSearch(event) {
 
@@ -277,9 +277,9 @@ export default function EnthusiastApplications() {
     }
 
 
-    
+
     // Supporting document
-    
+
 
     async function handleViewDocument(application) {
 
@@ -347,9 +347,9 @@ export default function EnthusiastApplications() {
     }
 
 
-    
+
     // Open approval or rejection popup
-    
+
 
     function openReviewModal(
         application,
@@ -377,9 +377,9 @@ export default function EnthusiastApplications() {
     }
 
 
-    
+
     // Confirm application review
-    
+
 
     async function handleConfirmReview(event) {
 
@@ -544,15 +544,10 @@ export default function EnthusiastApplications() {
 
                 <header className="ea-header">
 
-                    <button
-                        type="button"
-                        className="ea-back-button"
-                        onClick={() => navigate("/admin")}
-                        aria-label="Back to Admin Dashboard"
-                    >
-                        <ArrowLeft size={25} />
-                    </button>
-
+                    <BackButton
+                        to="/admin"
+                        label="Back to Dashboard"
+                    />
                     <div className="ea-heading">
 
                         <h1>

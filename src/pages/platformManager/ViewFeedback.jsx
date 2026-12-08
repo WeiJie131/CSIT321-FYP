@@ -14,6 +14,7 @@ import {
 import "../../styles/Home.css";
 import "../../styles/admin/AdminDashboard.css";
 import "../../styles/platformManager/PlatformManagerDashboard.css";
+import BackButton from "../../components/BackButton";
 
 const statusTabs = [
     { value: "all", label: "All" },
@@ -30,7 +31,7 @@ const roleTabs = [
 const PAGE_SIZE = 10;
 
 export default function ViewFeedback() {
-    const navigate = useNavigate();
+ 
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     const [status, setStatus] = useState("all");
@@ -76,7 +77,7 @@ export default function ViewFeedback() {
                 setTotalPages(nextTotalPages);
                 setTotalFeedback(
                     result.pagination?.totalFeedback ??
-                        (result.feedback || []).length
+                    (result.feedback || []).length
                 );
                 setCounts(
                     result.counts || {
@@ -134,15 +135,10 @@ export default function ViewFeedback() {
 
             <main className="admin-dashboard-content">
                 <div className="pm-subpage-header">
-                    <button
-                        type="button"
-                        className="pm-back-button"
-                        onClick={() => navigate("/platform-manager")}
-                    >
-                        <ArrowLeft size={20} />
-                        <span>PM Dashboard</span>
-                    </button>
-
+                    <BackButton
+                        to="/platform-manager"
+                        label="Back to Dashboard"
+                    />
                     <button
                         type="button"
                         className="admin-refresh-button"
@@ -167,9 +163,8 @@ export default function ViewFeedback() {
                         <button
                             key={tab.value}
                             type="button"
-                            className={`admin-category-tab ${
-                                role === tab.value ? "admin-category-active" : ""
-                            }`}
+                            className={`admin-category-tab ${role === tab.value ? "admin-category-active" : ""
+                                }`}
                             onClick={() => {
                                 setRole(tab.value);
                                 setPage(1);
@@ -189,9 +184,8 @@ export default function ViewFeedback() {
                         <button
                             key={tab.value}
                             type="button"
-                            className={`admin-category-tab ${
-                                status === tab.value ? "admin-category-active" : ""
-                            }`}
+                            className={`admin-category-tab ${status === tab.value ? "admin-category-active" : ""
+                                }`}
                             onClick={() => {
                                 setStatus(tab.value);
                                 setPage(1);
@@ -252,11 +246,10 @@ export default function ViewFeedback() {
                                     </div>
 
                                     <span
-                                        className={`admin-status-badge ${
-                                            item.status === "reviewed"
+                                        className={`admin-status-badge ${item.status === "reviewed"
                                                 ? "admin-status-active"
                                                 : "admin-status-pending"
-                                        }`}
+                                            }`}
                                     >
                                         {item.status === "reviewed" ? "Reviewed" : "New"}
                                     </span>

@@ -1,7 +1,7 @@
-
+import BackButton from "../../components/BackButton";
 import { useEffect, useState } from "react";
-import { Link, useParams, useLocation } from "react-router-dom";
-import { Copy, ArrowLeft } from "lucide-react";
+import { useParams, useLocation } from "react-router-dom";
+import { Copy } from "lucide-react";
 
 import { API_URL } from "../../config/api";
 import { submitContribution } from "../../services/contributionService";
@@ -127,26 +127,33 @@ function SuggestEdit() {
     return (
       <main className="suggest-edit-page">
         <p>{error || "Storycard not found."}</p>
-        <Link to={returnTo}>{returnLabel}</Link>
+        <BackButton
+          to={returnTo}
+          label={returnLabel}
+        />
       </main>
     );
   }
 
-if (storycard.record_type !== "plant") {
-  return (
-    <main className="suggest-edit-page">
-      <p>Plant Enthusiasts can only suggest edits to plant storycards.</p>
-      <Link to={returnTo}>{returnLabel}</Link>
-    </main>
-  );
-}
+  if (storycard.record_type !== "plant") {
+    return (
+      <main className="suggest-edit-page">
+        <p>Plant Enthusiasts can only suggest edits to plant storycards.</p>
+        <BackButton
+          to={returnTo}
+          label={returnLabel}
+        />
+      </main>
+    );
+  }
 
   return (
     <div className="suggest-edit-page">
       <header className="suggest-edit-header">
-        <Link to={returnTo} aria-label={returnLabel}>
-          <ArrowLeft size={25} />
-        </Link>
+        <BackButton
+          to={returnTo}
+          label={returnLabel}
+        />
         <h1>Suggest an Edit</h1>
       </header>
 
@@ -168,7 +175,10 @@ if (storycard.record_type !== "plant") {
             </p>
             <p>Status: Pending</p>
 
-            <Link to={returnTo}>{returnLabel}</Link>
+            <BackButton
+              to={returnTo}
+              label={returnLabel}
+            />
           </div>
         ) : (
           <form onSubmit={handleSubmit}>

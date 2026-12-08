@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Construction } from "lucide-react";
+import BackButton from "../../components/BackButton";
 
 export default function AdminComingSoon({ title }) {
 
-    const navigate = useNavigate();
+   
 
     return (
 
@@ -15,28 +16,11 @@ export default function AdminComingSoon({ title }) {
             boxSizing: "border-box"
         }}>
 
-            <button
-                type="button"
-                onClick={() => navigate("/admin")}
-                aria-label="Return to Admin Dashboard"
-                style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    padding: "10px 0",
-                    border: "none",
-                    background: "transparent",
-                    color: "#ffffff",
-                    fontSize: "15px",
-                    cursor: "pointer"
-                }}
-            >
-
-                <ArrowLeft size={23} />
-
-                Admin Dashboard
-
-            </button>
+            <BackButton
+                to="/admin"
+                label="Back to Dashboard"
+                className="gardenlens-back-button-light"
+            />
 
             <div style={{
                 maxWidth: "500px",

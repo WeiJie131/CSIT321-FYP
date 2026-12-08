@@ -1,0 +1,292 @@
+/* ========================================
+   Standard GardenLens Back Button
+   ======================================== */
+
+.gardenlens-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    background-color: transparent;
+    color: #42633b;
+
+    border: 1px solid #42633b;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.gardenlens-back-button svg {
+    flex-shrink: 0;
+}
+
+.gardenlens-back-button:hover {
+    background-color: #edf4e8;
+    color: #304b2a;
+    text-decoration: none;
+}
+
+.gardenlens-back-button:active {
+    background-color: #dce9d5;
+}
+
+.gardenlens-back-button:focus-visible {
+    outline: 2px solid #42633b;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   Standard Back Button Container
+   ======================================== */
+
+.gardenlens-back-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+}
+
+
+/* ========================================
+   User Admin & Platform Manager
+   White Back Buttons on Dark Backgrounds
+   ======================================== */
+
+.ea-header > .gardenlens-back-button,
+.mua-header > .gardenlens-back-button,
+.al-page-header > .gardenlens-back-button,
+.pm-subpage-header > .gardenlens-back-button,
+.gardenlens-back-button-light {
+    color: #ffffff;
+    border-color: #ffffff;
+    background-color: transparent;
+}
+
+.ea-header > .gardenlens-back-button:hover,
+.mua-header > .gardenlens-back-button:hover,
+.al-page-header > .gardenlens-back-button:hover,
+.pm-subpage-header > .gardenlens-back-button:hover,
+.gardenlens-back-button-light:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ea-header > .gardenlens-back-button:active,
+.mua-header > .gardenlens-back-button:active,
+.al-page-header > .gardenlens-back-button:active,
+.pm-subpage-header > .gardenlens-back-button:active,
+.gardenlens-back-button-light:active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.ea-header > .gardenlens-back-button:focus-visible,
+.mua-header > .gardenlens-back-button:focus-visible,
+.al-page-header > .gardenlens-back-button:focus-visible,
+.pm-subpage-header > .gardenlens-back-button:focus-visible,
+.gardenlens-back-button-light:focus-visible {
+    outline-color: #ffffff;
+}
+
+
+/* ========================================
+   User Admin Header Layout
+   ======================================== */
+
+.ea-header,
+.mua-header,
+.al-page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.ea-header > .gardenlens-back-button,
+.mua-header > .gardenlens-back-button,
+.al-page-header > .gardenlens-back-button {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    margin-bottom: 4px;
+}
+
+.ea-header > .ea-heading,
+.mua-header > .mua-header-text,
+.al-page-header > .al-page-heading {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    width: 100%;
+}
+
+.ea-header > button,
+.mua-header > button,
+.al-page-header > button {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+/* ========================================
+   Platform Manager Header Layout
+   ======================================== */
+
+.pm-subpage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ========================================
+   Plant Enthusiast Header Layout
+   ======================================== */
+
+.suggest-edit-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.suggest-edit-header > .gardenlens-back-button {
+    margin-bottom: 4px;
+}
+
+.suggest-edit-header > h1 {
+    flex-basis: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   Camera Back Button
+   ======================================== */
+
+.camera-header > .gardenlens-back-button {
+    color: #42633b;
+    border-color: #42633b;
+    background-color: #ffffff;
+}
+
+.camera-header > .gardenlens-back-button:hover {
+    background-color: #edf4e8;
+}
+
+
+/* ========================================
+   Mobile Responsive Design
+   ======================================== */
+
+@media (max-width: 480px) {
+    .gardenlens-back-button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .ea-header,
+    .mua-header,
+    .al-page-header {
+        gap: 10px;
+    }
+
+    .pm-subpage-header {
+        gap: 10px;
+    }
+}
+
+/* ========================================
+   Admin & Platform Manager Header Alignment
+   ======================================== */
+
+/* Force back button onto its own row */
+.ea-header,
+.mua-header,
+.al-page-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 12px;
+}
+
+/* First row: Back to Dashboard button */
+.ea-header > .gardenlens-back-button,
+.mua-header > .gardenlens-back-button,
+.al-page-header > .gardenlens-back-button {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+
+    justify-self: start;
+    align-self: start;
+
+    width: fit-content;
+    margin: 0 0 4px 0;
+}
+
+/* Second row: Page title and description */
+.ea-header > .ea-heading,
+.mua-header > .mua-header-text,
+.al-page-header > .al-page-heading {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Second row: Refresh button */
+.ea-header > button,
+.mua-header > button,
+.al-page-header > button {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+
+    justify-self: end;
+    align-self: center;
+}
+
+/* Platform Manager subpage header */
+.pm-subpage-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pm-subpage-header > .gardenlens-back-button {
+    align-self: flex-start;
+    margin: 0;
+}
+
+.pm-subpage-header > .admin-refresh-button {
+    margin-left: auto;
+}

@@ -1,4 +1,4 @@
-
+import BackButton from "../components/BackButton";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -77,6 +77,10 @@ function Login() {
             />
 
             <main className="auth-content">
+
+                <div className="gardenlens-back-row">
+                    <BackButton />
+                </div>
 
                 <h1 className="login-title">Login</h1>
 
@@ -168,9 +172,6 @@ function Login() {
 
                 </form>
 
-                <Link to="/" className="skip-link">
-                    Back to Homepage
-                </Link>
 
             </main>
 

@@ -1,7 +1,7 @@
-
+import BackButton from "../components/BackButton";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Leaf, Landmark, Pencil } from "lucide-react";
+import { Leaf, Landmark, Pencil } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
 import { getStorycardById, getStorycardImageUrl } from "../services/storycardService";
@@ -80,10 +80,9 @@ function StorycardPage() {
 
   return (
     <main className="storycard-page">
-      <Link to="/" className="storycard-page-back">
-        <ArrowLeft size={20} />
-        <span>Back to Home</span>
-      </Link>
+      <div className="gardenlens-back-row">
+        <BackButton />
+      </div>
 
       {loading ? (
         <p className="storycard-page-message">

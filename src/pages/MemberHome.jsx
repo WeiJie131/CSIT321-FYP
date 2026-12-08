@@ -88,9 +88,12 @@ function MemberHome() {
         <p className="member-eyebrow">
           {isPlantEnthusiast
             ? "PLANT ENTHUSIAST"
-            : "EXPLORE · DISCOVER · LEARN"}
+            : profile?.resident_status === "tourist"
+              ? "TOURIST"
+              : profile?.resident_status === "local"
+                ? "LOCAL"
+                : "EXPLORE · DISCOVER · LEARN"}
         </p>
-
         <h1>Welcome, {profile?.full_name}!</h1>
 
         <p>

@@ -2,7 +2,6 @@ import {
     BrowserRouter,
     Routes,
     Route,
-    Link,
     Navigate
 } from "react-router-dom";
 
@@ -39,22 +38,27 @@ import StorycardPage from "./pages/StorycardPage";
 import Feedback from "./pages/Feedback";
 import Favourites from "./pages/Favourites";
 import RecognitionHistory from "./pages/RecognitionHistory";
+import BackButton from "./components/BackButton";
 
 function ComingSoon({ title }) {
 
     return (
-        <main style={{
-            padding: "30px",
-            textAlign: "center"
-        }}>
+        <main
+            style={{
+                padding: "30px",
+                textAlign: "center"
+            }}
+        >
+
+            <div className="gardenlens-back-row">
+                <BackButton />
+            </div>
 
             <h1>{title}</h1>
 
             <p style={{ margin: "20px 0" }}>
                 This feature is coming soon.
             </p>
-
-            <Link to="/">Back to Homepage</Link>
 
         </main>
     );
