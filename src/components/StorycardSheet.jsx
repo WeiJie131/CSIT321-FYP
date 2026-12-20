@@ -8,6 +8,7 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/StorycardSheet.css";
 import FindOutMore from "./FindOutMore";
 import BookmarkButton from "./BookmarkButton";
+import ShareStorycard from "./ShareStorycard";
 
 
 function StoryCardSheet({ prediction, displayName, image, onRetake }) {
@@ -207,7 +208,7 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
             <div className="storycard-title-row">
               <h1>{storycard?.name || displayName}</h1>
 
-              {isPlantEnthusiast && storycard?.record_type === "plant" && classCode && (  
+              {isPlantEnthusiast && storycard?.record_type === "plant" && classCode && (
                 <button
                   type="button"
                   className="storycard-edit-icon"
@@ -243,11 +244,18 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
             ))}
 
             {storycard && (
-              <FindOutMore
-                name={storycard.name}
-                scientificName={storycard.scientific_name}
-                recordType={storycard.record_type}
-              />
+              <>
+                <FindOutMore
+                  name={storycard.name}
+                  scientificName={storycard.scientific_name}
+                  recordType={storycard.record_type}
+                />
+
+                <ShareStorycard
+                  storycard={storycard}
+                  image={image}
+                />
+              </>
             )}
 
           </div>

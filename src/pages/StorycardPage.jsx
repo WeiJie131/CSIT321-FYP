@@ -10,6 +10,7 @@ import { getStorycardById, getStorycardImageUrl } from "../services/storycardSer
 import "../styles/StorycardPage.css";
 import FindOutMore from "../components/FindOutMore";
 import BookmarkButton from "../components/BookmarkButton";
+import ShareStorycard from "../components/ShareStorycard";
 
 const plantSections = [
   { key: "overview", title: "Overview" },
@@ -169,6 +170,15 @@ function StorycardPage() {
             name={storycard.name}
             scientificName={storycard.scientific_name}
             recordType={storycard.record_type}
+          />
+
+          <ShareStorycard
+            storycard={storycard}
+            image={
+              storycard.image_path
+                ? getStorycardImageUrl(storycard.image_path)
+                : null
+            }
           />
 
         </article>
