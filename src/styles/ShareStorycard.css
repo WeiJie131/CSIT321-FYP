@@ -1,0 +1,380 @@
+/* Share this Storycard button */
+
+.gl-share-storycard-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 24px;
+    padding: 14px 18px;
+
+    background: #10280d;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.gl-share-storycard-button:hover {
+    background: #28562e;
+}
+
+.gl-share-storycard-button:active {
+    background: #173d25;
+}
+
+
+/* Sharing modal overlay */
+
+.gl-share-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+
+/* Sharing modal */
+
+.gl-share-modal {
+    width: 100%;
+    max-width: 420px;
+    max-height: 92dvh;
+
+    padding: 22px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #f8f7ef;
+    color: #173d25;
+
+    border-radius: 22px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+
+    font-family: inherit;
+}
+
+
+/* Modal header */
+
+.gl-share-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.gl-share-header h2 {
+    margin: 0;
+
+    color: #173d25;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.gl-share-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    background: #e5eddd;
+    color: #173d25;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.gl-share-close:hover {
+    background: #d4e4cb;
+}
+
+.gl-share-description {
+    margin: 8px 0 18px;
+
+    color: #607461;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Format selection */
+
+.gl-share-formats {
+    display: flex;
+    gap: 8px;
+
+    margin-bottom: 16px;
+    padding: 5px;
+
+    background: #e5eddd;
+    border-radius: 12px;
+}
+
+.gl-share-format {
+    flex: 1;
+
+    min-height: 42px;
+    padding: 10px 8px;
+
+    background: transparent;
+    color: #42633b;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.gl-share-format.active {
+    background: #173d25;
+    color: #ffffff;
+}
+
+
+/* Generated storycard preview */
+
+.gl-share-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+
+    padding: 14px;
+
+    background: #e4e8df;
+    border-radius: 14px;
+}
+
+.gl-share-preview p {
+    color: #607461;
+    font-size: 14px;
+    text-align: center;
+}
+
+.gl-share-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 38dvh;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.gl-share-image.standard {
+    aspect-ratio: 4 / 5;
+}
+
+.gl-share-image.story {
+    aspect-ratio: 9 / 16;
+}
+
+.gl-share-dimensions {
+    margin: 10px 0 16px;
+
+    color: #607461;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* Share and Save buttons */
+
+.gl-share-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gl-share-primary,
+.gl-share-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.gl-share-primary {
+    background: #10280d;
+    color: #ffffff;
+
+    border: 1px solid #10280d;
+}
+
+.gl-share-primary:hover:not(:disabled) {
+    background: #28562e;
+}
+
+.gl-share-secondary {
+    background: transparent;
+    color: #173d25;
+
+    border: 1px solid #42633b;
+}
+
+.gl-share-secondary:hover:not(:disabled) {
+    background: #e5eddd;
+}
+
+.gl-share-primary:disabled,
+.gl-share-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Status messages */
+
+.gl-share-note {
+    margin: 14px 0 0;
+
+    color: #607461;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.gl-share-error {
+    margin: 12px 0;
+    padding: 10px;
+
+    background: #fce8e8;
+    color: #a12626;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.gl-share-message {
+    margin: 12px 0;
+    padding: 10px;
+
+    background: #e5eddd;
+    color: #28562e;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Keyboard accessibility */
+
+.gl-share-storycard-button:focus-visible,
+.gl-share-close:focus-visible,
+.gl-share-format:focus-visible,
+.gl-share-primary:focus-visible,
+.gl-share-secondary:focus-visible {
+    outline: 2px solid #42633b;
+    outline-offset: 3px;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .gl-share-overlay {
+        padding: 12px;
+    }
+
+    .gl-share-modal {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .gl-share-header h2 {
+        font-size: 19px;
+    }
+
+    .gl-share-preview {
+        padding: 10px;
+        min-height: 180px;
+    }
+
+    .gl-share-image {
+        max-height: 35dvh;
+    }
+
+    .gl-share-format {
+        font-size: 12px;
+    }
+
+    .gl-share-preview {
+        margin-bottom: 18px;
+    }
+
+    .gl-share-image {
+        max-height: 45dvh;
+    }
+
+    @media (max-width: 480px) {
+        .gl-share-image {
+            max-height: 40dvh;
+        }
+    }
+}
