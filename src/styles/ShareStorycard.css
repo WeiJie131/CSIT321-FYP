@@ -334,9 +334,15 @@
     outline-offset: 3px;
 }
 
+.gl-share-preview {
+    margin-bottom: 18px;
+}
+
+.gl-share-image {
+    max-height: 45dvh;
+}
 
 /* Mobile responsiveness */
-
 @media (max-width: 480px) {
     .gl-share-overlay {
         padding: 12px;
@@ -357,24 +363,6 @@
     }
 
     .gl-share-image {
-        max-height: 35dvh;
-    }
-
-    .gl-share-format {
-        font-size: 12px;
-    }
-
-    .gl-share-preview {
-        margin-bottom: 18px;
-    }
-
-    .gl-share-image {
-        max-height: 45dvh;
-    }
-
-    @media (max-width: 480px) {
-        .gl-share-image {
-            max-height: 40dvh;
-        }
+        max-height: 40dvh;
     }
 }
