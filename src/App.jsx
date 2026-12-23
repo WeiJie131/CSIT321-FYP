@@ -39,6 +39,8 @@ import Feedback from "./pages/Feedback";
 import Favourites from "./pages/Favourites";
 import RecognitionHistory from "./pages/RecognitionHistory";
 import BackButton from "./components/BackButton";
+import Quiz from "./pages/Quiz";
+import { canAccessQuiz } from "./utils/quizAccess";
 
 function ComingSoon({ title }) {
 
@@ -74,6 +76,24 @@ function ProtectedRoute({ children }) {
 
     if (!user || profile?.account_status !== "active") {
         return <Navigate to="/login" replace />;
+    }
+
+    return children;
+}
+
+function QuizRoute({ children }) {
+    const { user, profile, loading } = useAuth();
+
+    if (loading || (user && !profile)) {
+        return <p>Loading...</p>;
+    }
+
+    if (!user || profile?.account_status !== "active") {
+        return <Navigate to="/login" replace />;
+    }
+
+    if (!canAccessQuiz(user, profile)) {
+        return <Navigate to="/" replace />;
     }
 
     return children;
@@ -127,6 +147,16 @@ function App() {
                             <ProtectedRoute>
                                 <ComingSoon title="Trail Games" />
                             </ProtectedRoute>
+                        }
+                    />
+
+                    {/* Educational quiz - active Locals, Tourists and Plant Enthusiasts only */}
+                    <Route
+                        path="/quiz"
+                        element={
+                            <QuizRoute>
+                                <Quiz />
+                            </QuizRoute>
                         }
                     />
 
