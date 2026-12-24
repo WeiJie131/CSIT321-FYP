@@ -9,6 +9,7 @@ import "../styles/StorycardSheet.css";
 import FindOutMore from "./FindOutMore";
 import BookmarkButton from "./BookmarkButton";
 import ShareStorycard from "./ShareStorycard";
+import StorycardMap from "./StorycardMap";
 
 
 function StoryCardSheet({
@@ -286,6 +287,13 @@ function StoryCardSheet({
                 <p>{section.value}</p>
               </section>
             ))}
+
+            {!quizMode && (
+                <StorycardMap
+                    storycardId={storycard.id}
+                    name={storycard.name}
+                />
+            )}
 
             {storycard && (
               <>

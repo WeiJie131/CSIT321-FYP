@@ -112,3 +112,38 @@ export function getStorycardImageUrl(imagePath) {
 
   return data.publicUrl;
 }
+
+// Retrieve all recorded locations of a storycard
+export async function getStorycardLocations(id, signal) {
+    const response = await fetch(
+        `${API_URL}/api/storycards/${encodeURIComponent(id)}/locations`,
+        { signal }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || "Unable to retrieve storycard locations."
+        );
+    }
+
+    return result.locations || [];
+}
+
+export async function getNearbyStorycardLocations(id, signal) {
+    const response = await fetch(
+        `${API_URL}/api/storycards/${encodeURIComponent(id)}/nearby`,
+        { signal }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || "Unable to retrieve nearby plants."
+        );
+    }
+
+    return result.locations || [];
+}

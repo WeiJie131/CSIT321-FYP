@@ -11,6 +11,7 @@ import "../styles/StorycardPage.css";
 import FindOutMore from "../components/FindOutMore";
 import BookmarkButton from "../components/BookmarkButton";
 import ShareStorycard from "../components/ShareStorycard";
+import StorycardMap from "../components/StorycardMap";
 
 const plantSections = [
   { key: "overview", title: "Overview" },
@@ -166,6 +167,11 @@ function StorycardPage() {
               ))}
           </div>
 
+          <StorycardMap
+              storycardId={storycard.id}
+              name={storycard.name}
+          />
+          
           <FindOutMore
             name={storycard.name}
             scientificName={storycard.scientific_name}
