@@ -6,7 +6,38 @@ const requireActiveUser = require("../middleware/requireActiveUser");
 const router = express.Router();
 
 
+function escapeLikePattern(value) {
+    return value.replace(/[\\%_]/g, "\\$&");
+}
+
+function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function matchesWordPrefix(value, query) {
+    if (typeof value !== "string" || !value.trim()) {
+        return false;
+    }
+
+    const pattern = new RegExp(`(?:^|[\\s\\-–—(/])${escapeRegExp(query)}`, "i");
+    return pattern.test(value.trim());
+}
+
+function getSearchRank(storycard, query) {
+    const lowerQuery = query.toLowerCase();
+    const name = (storycard.name || "").trim();
+    const scientificName = (storycard.scientific_name || "").trim();
+
+    if (name.toLowerCase().startsWith(lowerQuery)) return 0;
+    if (matchesWordPrefix(name, query)) return 1;
+    if (scientificName.toLowerCase().startsWith(lowerQuery)) return 2;
+    if (matchesWordPrefix(scientificName, query)) return 3;
+    return 4;
+}
+
 router.get("/search", requireActiveUser, async (req, res) => {
+    res.set("Cache-Control", "no-store");
+
     try {
         const query = req.query.q;
 
@@ -25,39 +56,81 @@ router.get("/search", requireActiveUser, async (req, res) => {
         const fields =
             "id, class_code, record_type, name, scientific_name, image_path";
 
-        const searchPattern = `%${searchText}%`;
+        const escaped = escapeLikePattern(searchText);
+        const prefixPattern = `${escaped}%`;
+        const wordPattern = `% ${escaped}%`;
 
-        const [nameResults, scientificResults] = await Promise.all([
+        const [
+            namePrefixResults,
+            nameWordResults,
+            scientificPrefixResults,
+            scientificWordResults
+        ] = await Promise.all([
             supabase
                 .from("storycards")
                 .select(fields)
                 .eq("publication_status", "published")
-                .ilike("name", searchPattern)
+                .ilike("name", prefixPattern)
                 .limit(20),
 
             supabase
                 .from("storycards")
                 .select(fields)
                 .eq("publication_status", "published")
-                .ilike("scientific_name", searchPattern)
+                .ilike("name", wordPattern)
+                .limit(20),
+
+            supabase
+                .from("storycards")
+                .select(fields)
+                .eq("publication_status", "published")
+                .ilike("scientific_name", prefixPattern)
+                .limit(20),
+
+            supabase
+                .from("storycards")
+                .select(fields)
+                .eq("publication_status", "published")
+                .ilike("scientific_name", wordPattern)
                 .limit(20)
         ]);
 
-        if (nameResults.error) throw nameResults.error;
-        if (scientificResults.error) throw scientificResults.error;
+        for (const result of [
+            namePrefixResults,
+            nameWordResults,
+            scientificPrefixResults,
+            scientificWordResults
+        ]) {
+            if (result.error) throw result.error;
+        }
 
         const combined = [
-            ...(nameResults.data || []),
-            ...(scientificResults.data || [])
+            ...(namePrefixResults.data || []),
+            ...(nameWordResults.data || []),
+            ...(scientificPrefixResults.data || []),
+            ...(scientificWordResults.data || [])
         ];
 
         const unique = [
             ...new Map(
                 combined.map((item) => [item.id, item])
             ).values()
-        ];
+        ].filter(
+            (item) =>
+                matchesWordPrefix(item.name, searchText) ||
+                matchesWordPrefix(item.scientific_name, searchText)
+        );
 
-        unique.sort((a, b) => a.name.localeCompare(b.name));
+        unique.sort((a, b) => {
+            const rankDiff =
+                getSearchRank(a, searchText) - getSearchRank(b, searchText);
+
+            if (rankDiff !== 0) {
+                return rankDiff;
+            }
+
+            return (a.name || "").localeCompare(b.name || "");
+        });
 
         return res.json({
             storycards: unique.slice(0, 20)
