@@ -2,6 +2,31 @@
 import { API_URL } from "../config/api";
 import { supabase } from "../config/supabase";
 
+function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function matchesWordPrefix(value, query) {
+    if (typeof value !== "string" || !value.trim()) {
+        return false;
+    }
+
+    const pattern = new RegExp(`(?:^|[\\s\\-–—(/])${escapeRegExp(query)}`, "i");
+    return pattern.test(value.trim());
+}
+
+function getSearchRank(storycard, query) {
+    const lowerQuery = query.toLowerCase();
+    const name = (storycard.name || "").trim();
+    const scientificName = (storycard.scientific_name || "").trim();
+
+    if (name.toLowerCase().startsWith(lowerQuery)) return 0;
+    if (matchesWordPrefix(name, query)) return 1;
+    if (scientificName.toLowerCase().startsWith(lowerQuery)) return 2;
+    if (matchesWordPrefix(scientificName, query)) return 3;
+    return 4;
+}
+
 export async function searchStorycards(query, signal) {
     const searchText = query.trim();
 
@@ -19,6 +44,7 @@ export async function searchStorycards(query, signal) {
     const response = await fetch(
         `${API_URL}/api/storycards/search?q=${encodeURIComponent(searchText)}`,
         {
+            cache: "no-store",
             headers: {
                 Authorization: `Bearer ${data.session.access_token}`
             },
@@ -34,7 +60,26 @@ export async function searchStorycards(query, signal) {
         );
     }
 
-    return result.storycards || [];
+    const matches = (result.storycards || []).filter(
+        (item) =>
+            (item.publication_status === undefined ||
+                item.publication_status === "published") &&
+            (matchesWordPrefix(item.name, searchText) ||
+                matchesWordPrefix(item.scientific_name, searchText))
+    );
+
+    matches.sort((a, b) => {
+        const rankDiff =
+            getSearchRank(a, searchText) - getSearchRank(b, searchText);
+
+        if (rankDiff !== 0) {
+            return rankDiff;
+        }
+
+        return (a.name || "").localeCompare(b.name || "");
+    });
+
+    return matches;
 }
 
 export async function getStorycardById(id, signal) {
