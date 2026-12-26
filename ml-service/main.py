@@ -8,6 +8,10 @@ import numpy as np
 import json
 import cv2
 
+# Reduce CPU thread usage on memory-constrained servers
+tf.config.threading.set_intra_op_parallelism_threads(1)
+tf.config.threading.set_inter_op_parallelism_threads(1)
+
 from PIL import Image, ImageOps
 from io import BytesIO
 from pathlib import Path
