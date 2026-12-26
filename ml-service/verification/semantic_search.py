@@ -2,7 +2,6 @@
 import json
 from pathlib import Path
 from functools import lru_cache
-from sentence_transformers import SentenceTransformer
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -32,6 +31,8 @@ print("Total references loaded:", len(references))
 
 @lru_cache(maxsize=1)
 def get_model():
+    from sentence_transformers import SentenceTransformer
+
     return SentenceTransformer("all-MiniLM-L6-v2")
 
 
