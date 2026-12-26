@@ -300,3 +300,8 @@
   color: #96aa92;
   flex-shrink: 0;
 }
+
+/* Hide recognition confidence percentage in history */
+.history-score {
+    display: none;
+}

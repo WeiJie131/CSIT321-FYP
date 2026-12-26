@@ -8,7 +8,6 @@ import {
   FilePenLine,
   Heart,
   Route,
-  BookOpen,
   Clock3,
   Image
 } from "lucide-react";
@@ -243,35 +242,6 @@ function MemberHome() {
           </div>
         </Link>
       </section>
-
-      {/* Plant Quizzes - Plant Enthusiasts only */}
-      {isPlantEnthusiast && (
-        <section className="member-section">
-          <div className="member-section-heading">
-            <h2>Plant Quizzes</h2>
-          </div>
-
-          <div className="member-feature">
-            <div className="member-feature-image">
-              <BookOpen size={38} />
-            </div>
-
-            <div className="member-feature-info">
-              <div>
-                <h3>Test Your Knowledge</h3>
-                <p>
-                  Challenge yourself with botanical
-                  questions and plant trivia.
-                </p>
-
-                <span className="member-coming-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
     </div>
   );

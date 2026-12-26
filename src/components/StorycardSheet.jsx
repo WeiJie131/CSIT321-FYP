@@ -8,22 +8,38 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/StorycardSheet.css";
 import FindOutMore from "./FindOutMore";
 import BookmarkButton from "./BookmarkButton";
+import ShareStorycard from "./ShareStorycard";
+import StorycardMap from "./StorycardMap";
 
 
-function StoryCardSheet({ prediction, displayName, image, onRetake }) {
+function StoryCardSheet({
+  prediction,
+  displayName,
+  image,
+  onRetake,
+  quizMode = false,
+  quizStorycard = null
+}) {
   const navigate = useNavigate();
   const { isPlantEnthusiast } = useAuth();
   const [expanded, setExpanded] = useState(false);
-  const [storycard, setStorycard] = useState(null);
+  const [loadedStorycard, setStorycard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
   const swipeStart = useRef(null);
 
-  // Extract Z1.5 from Z1.5_Couroupita_Guianensis
-  const classCode = prediction.class_name.match(/^Z\d+\.\d+/)?.[0];
+  // Quiz mode uses the already fetched published storycard.
+  const storycard = quizMode ? quizStorycard : loadedStorycard;
+
+  // Extract Z1.5 from Z1.5_Couroupita_Guianensis for recognition.
+  const classCode = quizMode
+    ? quizStorycard?.class_code
+    : prediction?.class_name?.match(/^Z\d+\.\d+/)?.[0];
 
   useEffect(() => {
+    if (quizMode) return;
+
     if (!classCode) {
       setLoading(false);
       setMessage("No matching storycard was found.");
@@ -68,7 +84,7 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
     loadStorycard();
 
     return () => controller.abort();
-  }, [classCode]);
+  }, [classCode, quizMode]);
 
   // Record where the swipe starts.
   function startSwipe(event) {
@@ -127,11 +143,29 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
 
   return (
     <div
-      className={`storycard-sheet ${expanded ? "expanded" : ""}`}
+      className={`storycard-sheet ${expanded ? "expanded" : ""}${quizMode ? " quiz-storycard-sheet" : ""}`}
       role="region"
       aria-label="GardenLens storycard"
     >
       {!expanded ? (
+        quizMode ? (
+          <button
+            type="button"
+            className="quiz-storycard-preview"
+            onPointerDown={startSwipe}
+            onPointerUp={event => finishSwipe(event, "up")}
+            onPointerCancel={() => { swipeStart.current = null; }}
+            onClick={() => setExpanded(true)}
+            aria-label="Expand related storycard"
+            aria-expanded={false}
+          >
+            <span className="storycard-swipe-instruction">
+              <ChevronsUp size={27} className="swipe-up-icon" />
+              <strong>SWIPE UP TO EXPLORE</strong>
+              <small>Discover the story behind your find</small>
+            </span>
+          </button>
+        ) : (
         <div
           className="storycard-preview"
           onPointerDown={startSwipe}
@@ -180,10 +214,22 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
             <small>Discover the story behind your find</small>
           </div>
         </div>
+        )
       ) : (
         <>
           <div
             className="storycard-expanded-handle"
+            role={quizMode ? "button" : undefined}
+            tabIndex={quizMode ? 0 : undefined}
+            aria-label={quizMode ? "Collapse related storycard" : undefined}
+            aria-expanded={quizMode ? true : undefined}
+            onClick={quizMode ? () => setExpanded(false) : undefined}
+            onKeyDown={quizMode ? event => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setExpanded(false);
+              }
+            } : undefined}
             onPointerDown={startSwipe}
             onPointerUp={event => finishSwipe(event, "down")}
             onPointerCancel={() => { swipeStart.current = null; }}
@@ -197,7 +243,7 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
             {image && (
               <img
                 src={image}
-                alt="Recognised subject"
+                alt={quizMode ? storycard?.name || "Quiz subject" : "Recognised subject"}
                 className="storycard-hero-image"
               />
             )}
@@ -205,7 +251,7 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
             <div className="storycard-title-row">
               <h1>{storycard?.name || displayName}</h1>
 
-              {isPlantEnthusiast && storycard?.record_type === "plant" && classCode && (  
+              {isPlantEnthusiast && storycard?.record_type === "plant" && classCode && (
                 <button
                   type="button"
                   className="storycard-edit-icon"
@@ -229,9 +275,9 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
               </p>
             )}
 
-            {loading && <p>Loading storycard...</p>}
+            {!quizMode && loading && <p>Loading storycard...</p>}
 
-            {!loading && message && <p>{message}</p>}
+            {!quizMode && !loading && message && <p>{message}</p>}
 
             {sections.map(section => (
               <section key={section.title} className="storycard-section">
@@ -240,12 +286,26 @@ function StoryCardSheet({ prediction, displayName, image, onRetake }) {
               </section>
             ))}
 
+            {!quizMode && (
+                <StorycardMap
+                    storycardId={storycard.id}
+                    name={storycard.name}
+                />
+            )}
+
             {storycard && (
-              <FindOutMore
-                name={storycard.name}
-                scientificName={storycard.scientific_name}
-                recordType={storycard.record_type}
-              />
+              <>
+                <FindOutMore
+                  name={storycard.name}
+                  scientificName={storycard.scientific_name}
+                  recordType={storycard.record_type}
+                />
+
+                <ShareStorycard
+                  storycard={storycard}
+                  image={image}
+                />
+              </>
             )}
 
           </div>

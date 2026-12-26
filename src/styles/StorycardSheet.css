@@ -253,3 +253,8 @@
   outline: 2px solid #225b31;
   outline-offset: 3px;
 }
+
+/* Hide recognition confidence percentage from users */
+.storycard-preview-text > small {
+    display: none;
+}
