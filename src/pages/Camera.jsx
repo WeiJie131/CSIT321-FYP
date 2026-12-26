@@ -10,6 +10,12 @@ import BackButton from "../components/BackButton";
 
 import "../styles/Camera.css";
 
+// Format model class names for display
+const formatClassName = (className) => {
+  return className
+    .replace(/^Z\d+\.\d+_/, "")
+    .replace(/_/g, " ");
+};
 function Camera() {
   const navigate = useNavigate();
   const { user, profile } = useAuth();
@@ -272,12 +278,14 @@ function Camera() {
     try {
       const thumbnail = await createThumbnail(photo);
 
-      await saveToHistory({
-        className: best.class_name,
-        displayName: displayNames[best.class_name] || best.class_name,
-        confidence: best.confidence,
-        image: thumbnail,
-      });
+     await saveToHistory({
+  className: best.class_name,
+  displayName:
+    displayNames[best.class_name] ||
+    formatClassName(best.class_name),
+  confidence: best.confidence,
+  image: thumbnail,
+});
     } catch (error) {
       console.error("Unable to save recognition history:", error.message);
     }
@@ -413,15 +421,16 @@ function Camera() {
         />
       )}
       {bestPrediction && (
-        <StorycardSheet
-          prediction={bestPrediction}
-          displayName={
-            displayNames[bestPrediction.class_name] || bestPrediction.class_name
-          }
-          image={capturedImage}
-          onRetake={retakePhoto}
-        />
-      )}
+  <StorycardSheet
+    prediction={bestPrediction}
+    displayName={
+      displayNames[bestPrediction.class_name] ||
+      formatClassName(bestPrediction.class_name)
+    }
+    image={capturedImage}
+    onRetake={retakePhoto}
+  />
+)}
 
       {/* Bottom camera controls */}
       {!bestPrediction && (

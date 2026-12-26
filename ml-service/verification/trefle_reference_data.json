@@ -1,0 +1,215 @@
+[
+    {
+        "id": "trefle-z1.2-overview",
+        "class_code": "Z1.2",
+        "section_name": "overview",
+        "text": "Cyrtophyllum fragrans. common name: Ironwood. family: Gentianaceae. genus: Cyrtophyllum. average height cm: 1310.",
+        "source": "Trefle",
+        "source_title": "Cyrtophyllum fragrans",
+        "source_url": "https://trefle.io/plants/cyrtophyllum-fragrans",
+        "species_id": 170565,
+        "original_sources": [
+            {
+                "last_update": "2022-12-05T09:16:16.466Z",
+                "id": "wfo-0000636236",
+                "name": "WFO",
+                "url": null,
+                "citation": null,
+                "licence": "CC0-1.0",
+                "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            {
+                "last_update": "2022-12-05T09:16:16.484Z",
+                "id": "546043-1",
+                "name": "IPNI",
+                "url": null,
+                "citation": null,
+                "licence": null,
+                "licence_url": null
+            },
+            {
+                "last_update": "2022-12-08T10:42:24.501Z",
+                "id": "7863745",
+                "name": "GBIF",
+                "url": "https://www.gbif.org/species/7863745",
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2022-12-08T10:42:24.965Z",
+                "id": "urn:lsid:ipni.org:names:546043-1",
+                "name": "POWO",
+                "url": "http://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:546043-1",
+                "citation": "POWO (2019). Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. Published on the Internet; http://www.plantsoftheworldonline.org/ Retrieved 2022-12-08",
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2022-12-08T13:51:02.735Z",
+                "id": "Fagraea fragrans Roxb.",
+                "name": "PlantNet",
+                "url": "https://identify.plantnet.org/species/the-plant-list/Fagraea fragrans Roxb.",
+                "citation": null,
+                "licence": null,
+                "licence_url": null
+            },
+            {
+                "last_update": "2022-12-08T13:51:02.750Z",
+                "id": "4020051",
+                "name": "GBIF",
+                "url": "https://www.gbif.org/species/4020051",
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2026-10-09T12:52:21.879Z",
+                "id": "492587",
+                "name": "TRY",
+                "url": null,
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+        ],
+        "retrieved_at": "2026-12-26T01:54:35.649025+00:00",
+        "facts": {}
+    },
+    {
+        "id": "trefle-z1.4-overview",
+        "class_code": "Z1.4",
+        "section_name": "overview",
+        "text": "Plumeria rubra. common name: Pagoda-tree. family: Apocynaceae. genus: Plumeria. growth habit: Tree, Shrub. average height cm: 520. nitrogen fixation: None.",
+        "source": "Trefle",
+        "source_title": "Plumeria rubra",
+        "source_url": "https://trefle.io/plants/plumeria-rubra",
+        "species_id": 72542,
+        "original_sources": [
+            {
+                "last_update": "2022-12-05T01:56:50.719Z",
+                "id": "wfo-0000279184",
+                "name": "WFO",
+                "url": null,
+                "citation": null,
+                "licence": "CC0-1.0",
+                "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            {
+                "last_update": "2022-12-05T01:56:50.761Z",
+                "id": "81275-1",
+                "name": "IPNI",
+                "url": null,
+                "citation": null,
+                "licence": null,
+                "licence_url": null
+            },
+            {
+                "last_update": "2022-12-07T13:55:33.423Z",
+                "id": "3169674",
+                "name": "GBIF",
+                "url": "https://www.gbif.org/species/3169674",
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2022-12-07T13:55:33.957Z",
+                "id": "urn:lsid:ipni.org:names:81275-1",
+                "name": "POWO",
+                "url": "http://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:81275-1",
+                "citation": "POWO (2019). Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. Published on the Internet; http://www.plantsoftheworldonline.org/ Retrieved 2022-12-07",
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2022-12-07T13:55:37.095Z",
+                "id": "Plumeria rubra L.",
+                "name": "PlantNet",
+                "url": "https://identify.plantnet.org/species/the-plant-list/Plumeria rubra L.",
+                "citation": null,
+                "licence": null,
+                "licence_url": null
+            },
+            {
+                "last_update": "2026-10-09T12:37:36.727Z",
+                "id": "42791",
+                "name": "TRY",
+                "url": null,
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+        ],
+        "retrieved_at": "2026-12-26T01:54:43.907000+00:00",
+        "facts": {}
+    },
+    {
+        "id": "trefle-z1.5-overview",
+        "class_code": "Z1.5",
+        "section_name": "overview",
+        "text": "Couroupita guianensis. common name: Cannonball-tree. family: Lecythidaceae. genus: Couroupita. growth habit: Tree. average height cm: 1988.",
+        "source": "Trefle",
+        "source_title": "Couroupita guianensis",
+        "source_url": "https://trefle.io/plants/couroupita-guianensis",
+        "species_id": 208483,
+        "original_sources": [
+            {
+                "last_update": "2022-12-05T12:21:14.217Z",
+                "id": "wfo-0000775148",
+                "name": "WFO",
+                "url": null,
+                "citation": null,
+                "licence": "CC0-1.0",
+                "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            {
+                "last_update": "2022-12-05T12:21:14.240Z",
+                "id": "592385-1",
+                "name": "IPNI",
+                "url": null,
+                "citation": null,
+                "licence": null,
+                "licence_url": null
+            },
+            {
+                "last_update": "2022-12-08T19:02:09.180Z",
+                "id": "3082562",
+                "name": "GBIF",
+                "url": "https://www.gbif.org/species/3082562",
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2022-12-08T19:02:09.512Z",
+                "id": "urn:lsid:ipni.org:names:592385-1",
+                "name": "POWO",
+                "url": "http://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:592385-1",
+                "citation": "POWO (2019). Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew. Published on the Internet; http://www.plantsoftheworldonline.org/ Retrieved 2022-12-08",
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "last_update": "2022-12-08T19:02:10.898Z",
+                "id": "Couroupita guianensis Aubl.",
+                "name": "PlantNet",
+                "url": "https://identify.plantnet.org/species/the-plant-list/Couroupita guianensis Aubl.",
+                "citation": null,
+                "licence": null,
+                "licence_url": null
+            },
+            {
+                "last_update": "2026-10-09T12:58:44.121Z",
+                "id": "14902",
+                "name": "TRY",
+                "url": null,
+                "citation": null,
+                "licence": "CC-BY-4.0",
+                "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+        ],
+        "retrieved_at": "2026-12-26T01:54:47.613270+00:00",
+        "facts": {}
+    }
+]

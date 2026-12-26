@@ -1,0 +1,534 @@
+/* Main verification container */
+
+.sv-container {
+    font-family: inherit;
+    font-size: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sv-container button {
+    font-family: inherit;
+}
+
+/* Heading */
+
+.sv-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #245a36;
+}
+
+.sv-header .pm-diff-label {
+    margin: 0;
+}
+
+.sv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-start;
+}
+
+/* Verification report */
+
+.sv-report {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #dce2d7;
+}
+
+.sv-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sv-status.success {
+    background: #e7f2e4;
+    color: #28643c;
+}
+
+.sv-status.warning {
+    background: #fff2d8;
+    color: #956018;
+}
+
+.sv-status.neutral {
+    background: #f0f2ed;
+    color: #626d60;
+}
+
+/* Individual fact checks */
+
+.sv-check {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sv-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #234735;
+}
+
+.sv-check-status {
+    font-size: 0.8rem;
+}
+
+.sv-check-status.match {
+    color: #287443;
+}
+
+.sv-check-status.discrepancy {
+    color: #a66a19;
+}
+
+.sv-check-status.manual_review {
+    color: #626d60;
+}
+
+/* Submitted and reference values */
+
+.sv-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.sv-value-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid #e0e5db;
+    border-radius: 8px;
+    background: #f7f8f3;
+    overflow-wrap: anywhere;
+}
+
+.sv-value-box span {
+    font-size: 0.8rem;
+    color: #687465;
+}
+
+.sv-value-box strong {
+    font-size: 1rem;
+    color: #245a36;
+}
+
+.sv-value-box .sv-incorrect {
+    color: #a33434;
+}
+
+.sv-value-box .sv-correct {
+    color: #287443;
+}
+
+/* Supporting evidence */
+
+.sv-evidence {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid #dce2d7;
+    padding-top: 14px;
+}
+
+.sv-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #234735;
+}
+
+.sv-source {
+    border: 1px solid #dce2d7;
+    border-radius: 8px;
+    padding: 12px;
+    background: #f7f8f3;
+    font-size: 0.85rem;
+}
+
+.sv-source summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: #245a36;
+}
+
+.sv-source-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    line-height: 1.6;
+}
+
+.sv-source-content p {
+    margin: 0;
+}
+
+.sv-source-content a {
+    color: #245a36;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.sv-similarity {
+    color: #687465;
+    font-size: 0.8rem;
+}
+
+/* Final review reminder */
+
+.sv-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #dce2d7;
+    color: #687465;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.sv-footer svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sv-error {
+    color: #a33434;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 360px) {
+    .sv-comparison {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Text difference highlighting */
+
+.text-difference {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.text-added {
+    background-color: #dcefd8;
+    color: #246b35;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.text-removed {
+    background-color: #f8dddd;
+    color: #a33434;
+    text-decoration: line-through;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.pm-diff-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 0.75rem;
+}
+/* Compact verification layout */
+
+.sv-container {
+    gap: 8px;
+}
+
+/* Heading and button on the same row */
+
+.sv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sv-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sv-button {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+    margin: 0;
+}
+
+/* Reduce report spacing */
+
+.sv-report {
+    gap: 10px;
+    padding-top: 8px;
+}
+
+/* Smaller status box */
+
+.sv-status {
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+/* Fact check */
+
+.sv-check {
+    gap: 5px;
+}
+
+.sv-label {
+    font-size: 0.85rem;
+}
+
+/* Compact comparison boxes */
+
+.sv-comparison {
+    gap: 8px;
+}
+
+.sv-value-box {
+    padding: 7px 10px;
+    gap: 3px;
+    border-radius: 6px;
+}
+
+.sv-value-box span {
+    font-size: 0.75rem;
+}
+
+.sv-value-box strong {
+    font-size: 0.9rem;
+}
+
+/* Compact supporting evidence */
+
+.sv-evidence {
+    gap: 6px;
+    padding-top: 8px;
+}
+
+.sv-section-heading {
+    font-size: 0.8rem;
+    gap: 6px;
+}
+
+.sv-source {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+.sv-source-content {
+    gap: 6px;
+    padding-top: 6px;
+    line-height: 1.5;
+}
+
+.sv-similarity {
+    font-size: 0.75rem;
+}
+
+/* Compact review reminder */
+
+.sv-footer {
+    padding-top: 8px;
+    gap: 6px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+/* Proposed change legend */
+
+.pm-diff-legend {
+    margin-top: 6px;
+    font-size: 0.7rem;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .sv-header {
+        flex-wrap: wrap;
+    }
+
+    .sv-button {
+        padding: 6px 8px;
+    }
+}
+
+.pm-diff-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.pm-diff-legend .text-added,
+.pm-diff-legend .text-removed {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Submitted value - Black */
+
+.sv-submitted span,
+.sv-submitted strong {
+    color: #222222;
+}
+
+/* Reference value - Green */
+
+.sv-reference span,
+.sv-reference strong {
+    color: #287443;
+}
+.sv-review-message {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #66736a;
+    margin: 8px 0 12px;
+}
+
+/* Further Verification */
+
+
+/* Further Verification Dropdown */
+
+.sv-further-verification {
+    margin-top: 16px;
+    border: 1px solid #d2d8c9;
+    border-radius: 8px;
+    background-color: #f8f9f5;
+    overflow: hidden;
+}
+
+.sv-research-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    cursor: pointer;
+    list-style: none;
+    color: #164b36;
+    transition: background-color 0.2s ease;
+}
+
+.sv-research-summary::-webkit-details-marker {
+    display: none;
+}
+
+.sv-research-summary::marker {
+    content: "";
+}
+
+.sv-research-summary:hover {
+    background-color: #e8eee2;
+}
+
+.sv-research-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sv-dropdown-arrow {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.sv-further-verification[open] .sv-dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.sv-research-content {
+    padding: 0 12px 12px;
+}
+
+
+.sv-research-description {
+    font-size: 12px;
+    color: #66736a;
+    line-height: 1.5;
+    margin: 6px 0 10px;
+}
+
+.sv-research-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sv-research-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #d2d8c9;
+    border-radius: 8px;
+    background-color: #f8f9f5;
+    color: #164b36;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.sv-research-link:hover {
+    background-color: #e8eee2;
+    text-decoration: none;
+}
+
+.sv-research-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sv-research-info strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sv-research-info span {
+    font-size: 12px;
+    color: #66736a;
+    line-height: 1.4;
+}
+
+.sv-research-link svg {
+    flex-shrink: 0;
+}

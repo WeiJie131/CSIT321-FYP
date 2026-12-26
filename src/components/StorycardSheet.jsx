@@ -190,9 +190,7 @@ function StoryCardSheet({
                 <p><i>{storycard.scientific_name}</i></p>
               )}
 
-              <small>
-                Match score: {(prediction.confidence * 100).toFixed(1)}%
-              </small>
+             
             </div>
 
             <div className="storycard-preview-actions">

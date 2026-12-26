@@ -2,6 +2,7 @@ import os
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+
 import tensorflow as tf
 import numpy as np
 import json
@@ -11,6 +12,11 @@ from PIL import Image, ImageOps
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
+
+from pydantic import BaseModel, Field
+
+from verification.semantic_search import search_references
+from verification.validator import validate_submission
 
 # 1. Create FastAPI application
 app = FastAPI(title="Garden Lens Recognition API")
@@ -50,13 +56,26 @@ app.add_middleware(
     allow_headers=["*"]
 )
 # 3. Locate the model files
-BASE_DIR = Path(__file__).resolve().parent
 
-# 4. Load trained V2 model
+# 3. Locate the model files
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_VERSION = "v3.2"
+
+MODEL_PATH = (
+    BASE_DIR / "models" / "garden_lens_model_v3_2.tflite"
+)
+
+CLASS_PATH = (
+    BASE_DIR / "models" / "classes_v3_2.json"
+)
+
+CONFIG_PATH = (
+    BASE_DIR / "models" / "v3_2_threshold_config.json"
+)
+
+# 4. Load trained V3.2 model
 interpreter = tf.lite.Interpreter(
-    model_path=str(
-        BASE_DIR / "models" / "garden_lens_model_v2.tflite"
-    )
+    model_path=str(MODEL_PATH)
 )
 
 interpreter.allocate_tensors()
@@ -67,21 +86,41 @@ output_details = interpreter.get_output_details()
 model_lock = Lock()
 
 # 5. Load class names
-with open(BASE_DIR / "models" / "class_names.json") as f:
+with open(CLASS_PATH, encoding="utf-8") as f:
     class_names = json.load(f)
 
-# 6. Temporary confidence threshold
-CONFIDENCE_THRESHOLD = 0.60
+# Validate model and class mapping
+if len(class_names) != 25:
+    raise ValueError("Expected 25 classes for V3.2")
+
+if output_details[0]["shape"][-1] != len(class_names):
+    raise ValueError("Model and class mapping do not match")
+
+# 6. Load calibrated confidence threshold
+with open(CONFIG_PATH, encoding="utf-8") as f:
+    threshold_config = json.load(f)
+
+CONFIDENCE_THRESHOLD = float(
+    threshold_config["confidence_threshold"]
+)
+
 BLUR_THRESHOLD = 50.0
 
+print(f"Garden Lens {MODEL_VERSION} loaded successfully")
+print(f"Number of classes: {len(class_names)}")
+print(f"Confidence threshold: {CONFIDENCE_THRESHOLD}")
 
+
+# 7. Check whether the API is working
 # 7. Check whether the API is working
 @app.get("/")
 @app.get("/health")
 def health():
     return {
         "message": "Garden Lens API is working",
-        "model_version": "v2"
+        "model_version": MODEL_VERSION,
+        "number_of_classes": len(class_names),
+        "confidence_threshold": CONFIDENCE_THRESHOLD
     }
 
 def calculate_blur_score(image):
@@ -135,7 +174,7 @@ def predict(file: UploadFile = File(...)):
                 "blur_score": blur_score,
                 "best_prediction": None,
                 "top3": [],
-                "model_version": "v2"
+                "model_version": MODEL_VERSION
             }
 
         image = image.resize(
@@ -201,5 +240,59 @@ def predict(file: UploadFile = File(...)):
         "best_prediction": best_prediction,
         "top3": top3,
         "blur_score": blur_score,
-        "model_version": "v2"
+        "model_version": MODEL_VERSION
+    }
+class VerificationRequest(BaseModel):
+    class_code: str
+    section_name: str
+    proposed_text: str = Field(
+        min_length=1,
+        max_length=10000
+    )
+
+
+@app.post("/verify-storycard")
+def verify_storycard(data: VerificationRequest):
+
+    matches = search_references(
+        data.class_code,
+        data.section_name,
+        data.proposed_text
+    )
+
+    if not matches:
+        return {
+            "status": "insufficient_evidence",
+            "references": [],
+            "checks": []
+        }
+
+    best = matches[0]
+
+    # Temporary retrieval threshold.
+    if best["similarity"] < 0.50:
+        return {
+            "status": "insufficient_evidence",
+            "references": matches,
+            "checks": []
+        }
+
+    checks = validate_submission(
+        data.proposed_text,
+        best
+    )
+
+    has_discrepancy = any(
+        check["status"] == "discrepancy"
+        for check in checks
+    )
+
+    return {
+        "status": (
+            "potential_discrepancy"
+            if has_discrepancy
+            else "manual_review"
+        ),
+        "references": matches,
+        "checks": checks
     }
