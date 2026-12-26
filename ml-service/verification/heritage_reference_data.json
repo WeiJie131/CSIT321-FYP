@@ -1,0 +1,28 @@
+[
+    {
+        "id": "heritage-ht-2001-26",
+        "class_code": "Z1.2",
+        "section_name": "overview",
+        "text": "Scientific name: Cyrtophyllum fragrans (Roxb.) DC.. Common Name : Tembusu. Found in Singapore Botanic Gardens, at Lawn E. Heritage Tree ID: HT 2001-26.",
+        "source": "NParks Heritage Trees",
+        "source_title": "Cyrtophyllum fragrans (Roxb.) DC.",
+        "source_url": "https://heritagetrees.nparks.gov.sg/ht-2001-26/",
+        "dataset_url": "https://data.gov.sg/datasets/d_644ff187b6d14d6316f47284a4a6c81f/view",
+        "heritage_tree_id": "HT 2001-26",
+        "retrieved_at": "2026-12-26T02:03:52.747859+00:00",
+        "facts": {}
+    },
+    {
+        "id": "heritage-ht-2014-230",
+        "class_code": "Z1.5",
+        "section_name": "overview",
+        "text": "Scientific name: Couroupita guianensis Aubl.. Common Name : Cannon Ball Tree. Found in Singapore Botanic Gardens, Ginger Gardens, behind waterfall. Heritage Tree ID: HT 2014-230.",
+        "source": "NParks Heritage Trees",
+        "source_title": "Couroupita guianensis Aubl.",
+        "source_url": "https://heritagetrees.nparks.gov.sg/ht-2014-230/",
+        "dataset_url": "https://data.gov.sg/datasets/d_644ff187b6d14d6316f47284a4a6c81f/view",
+        "heritage_tree_id": "HT 2014-230",
+        "retrieved_at": "2026-12-26T02:03:52.752862+00:00",
+        "facts": {}
+    }
+]
