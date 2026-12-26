@@ -2,12 +2,14 @@ import { X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import { canAccessQuiz } from "../utils/quizAccess";
 
 function Sidebar({ isOpen, onClose }) {
 
     const {
         user,
         profile,
+        loading,
         isUserAdmin,
         isPlatformManager,
         isPlantEnthusiast,
@@ -74,6 +76,12 @@ function Sidebar({ isOpen, onClose }) {
                             <Link to="/trails" onClick={onClose}>
                                 Trail Games
                             </Link>
+
+                            {!loading && canAccessQuiz(user, profile) && (
+                                <Link to="/quiz" onClick={onClose}>
+                                    Quiz
+                                </Link>
+                            )}
 
                             <Link to="/favourites" onClick={onClose}>
                                 Favourites
