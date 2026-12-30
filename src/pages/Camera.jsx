@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Camera as CameraIcon } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ML_API_URL } from "../config/api";
 import ImageCropper from "../components/ImageCropper";
 import StorycardSheet from "../components/StorycardSheet";
@@ -18,6 +18,10 @@ const formatClassName = (className) => {
 };
 function Camera() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Set when the camera was opened from a Trail Game ("Scan a Plant")
+  const trailSessionId = location.state?.trailSessionId || null;
   const { user, profile } = useAuth();
   const isLoggedIn = Boolean(user) && profile?.account_status === "active";
 
@@ -298,6 +302,17 @@ function Camera() {
         current.confidence > best.confidence ? current : best,
       )
       : null;
+
+  // Trail Game: send the recognised plant back to the game to be checked
+  useEffect(() => {
+    if (!trailSessionId || !bestPrediction) return;
+
+    navigate(`/trails/play/${trailSessionId}`, {
+      replace: true,
+      state: { scannedClass: bestPrediction.class_name },
+    });
+  }, [trailSessionId, bestPrediction, navigate]);
+
   const displayNames = {
     "Z1.1_Tanglin_Gate": "Tanglin Gate",
     "Z1.2_Tembusu_Tree": "Tembusu Tree",
@@ -312,8 +327,8 @@ function Camera() {
       {/* Top navigation bar */}
       <header className="camera-header">
         <BackButton
-          to="/"
-          label="Back to Home"
+          to={trailSessionId ? `/trails/play/${trailSessionId}` : "/"}
+          label={trailSessionId ? "Back to Trail" : "Back to Home"}
           onClick={stopCamera}
         />
       </header>
@@ -420,7 +435,7 @@ function Camera() {
           }}
         />
       )}
-      {bestPrediction && (
+      {bestPrediction && !trailSessionId && (
   <StorycardSheet
     prediction={bestPrediction}
     displayName={

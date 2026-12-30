@@ -24,6 +24,7 @@ const contributionRoutes = require("./routes/contributionRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
 const favouriteRoutes = require("./routes/favouriteRoutes");
 const historyRoutes = require("./routes/historyRoutes");
+const trailRoutes = require("./routes/trailRoutes");
 
 const app = express();
 
@@ -92,6 +93,9 @@ app.use("/api/favourites", favouriteRoutes);
 
 // Recognition history (logged-in users)
 app.use("/api/history", historyRoutes);
+
+// Trail games and leaderboards (logged-in users)
+app.use("/api/trails", trailRoutes);
 
 // Supabase connection health check
 async function healthCheck(req, res) {
