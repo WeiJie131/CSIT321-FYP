@@ -40,6 +40,9 @@ import Favourites from "./pages/Favourites";
 import RecognitionHistory from "./pages/RecognitionHistory";
 import BackButton from "./components/BackButton";
 import Quiz from "./pages/Quiz";
+import TrailGames from "./pages/trails/TrailGames";
+import TrailPlay from "./pages/trails/TrailPlay";
+import TrailLeaderboard from "./pages/trails/TrailLeaderboard";
 import { canAccessQuiz } from "./utils/quizAccess";
 
 function ComingSoon({ title }) {
@@ -145,7 +148,25 @@ function App() {
                         path="/trails"
                         element={
                             <ProtectedRoute>
-                                <ComingSoon title="Trail Games" />
+                                <TrailGames />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/trails/play/:sessionId"
+                        element={
+                            <ProtectedRoute>
+                                <TrailPlay />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/trails/:trailId/leaderboard"
+                        element={
+                            <ProtectedRoute>
+                                <TrailLeaderboard />
                             </ProtectedRoute>
                         }
                     />
